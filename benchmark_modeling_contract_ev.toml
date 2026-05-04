@@ -1,0 +1,293 @@
+# EV Charging Survival Benchmark — modeling contract.
+# Exported by Stage B and consumed by all downstream stages (D through G).
+# Values marked as paper-aligned must not be changed after Stage C runs,
+# because they affect benchmark comparability with the written paper.
+
+[benchmark]
+# Random seed — paper-aligned and locked.
+seed = 42
+# Train/test split proportion — paper-aligned and locked.
+test_size = 0.30
+# Survival metric reporting horizons in weeks.
+# Chosen to match a 1-year observation window (4w, 8w, 12w, 24w, 52w).
+# Paper-aligned and locked.
+benchmark_horizons = [4, 8, 12, 24, 52]
+# Number of quantile bins for horizon-wise calibration summaries.
+calibration_bins = 10
+# Comparable early-window length in weeks — paper-aligned and locked.
+early_window_weeks = 4
+# Sensitivity grid for early-window ablation (Stage F).
+early_window_sensitivity_weeks = [2, 4, 6, 8, 10]
+
+[modeling]
+# Primary engagement-volume feature for comparable enrollment-level models.
+main_kwh_feature          = "kwh_first_4_weeks"
+# Supporting session-count feature for comparable models.
+main_sessions_feature     = "sessions_first_4_weeks"
+# Supporting temperature confound feature for comparable models.
+main_temp_feature         = "avg_temp_first_4_weeks"
+
+[feature_contract]
+# --- Static / enrollment-level features ---
+# One value per user; available at the moment the user enters the risk set.
+# Changing these alters benchmark comparability — paper-aligned.
+static_features = [
+  "location_group",        # 6-level grouping of the 13 raw Location Information values
+  "district_name",         # Nanhu / Tongxiang / Xiuzhou
+  "first_session_month",   # calendar month of first charging session (seasonality at entry)
+]
+
+# --- Comparable early-window features ---
+# Computed from the first early_window_weeks weeks only.
+# Paper-aligned and locked.
+main_enrollment_window_features = [
+  "location_group",
+  "first_session_month",
+  "kwh_first_4_weeks",
+  "sessions_first_4_weeks",
+  "avg_temp_first_4_weeks",
+]
+
+# Optional comparable window features (not in the minimal paper-aligned set).
+optional_comparable_window_features = [
+  "fault_rate_first_4_weeks",
+  "is_user_stop_rate_first_4_weeks",
+]
+
+# --- Weekly-updating dynamic features ---
+# Person-period panel: one row per (UserID, week_since_first_session).
+# Used in all discrete-time person-period model families.
+temporal_features_discrete = [
+  "week",                    # week index since first session (time axis)
+  "n_sessions_week",         # number of charging sessions initiated this week
+  "total_kwh_week",          # total energy delivered this week (kWh)
+  "avg_session_duration_min",# mean session length in minutes
+  "has_fault_week",          # 1 if any is_abnormal=1 session occurred this week
+  "fault_rate_week",         # fraction of sessions with is_abnormal=1
+  "recency",                 # days since last charging session
+  "streak",                  # consecutive weeks with at least one session
+  "cumulative_sessions",     # total sessions up to and including this week
+  "avg_kwh_session",         # mean kWh per session up to this week
+  "is_user_stop_rate",       # fraction of sessions where user manually stopped
+  "tou_peak_fraction",       # fraction of sessions in peak TOU tier (0.90 ¥/kWh)
+  "tou_super_peak_fraction", # fraction of sessions in super-peak tier (1.21 ¥/kWh)
+  "log_kwh",                 # log(1 + total_kwh_week)
+  "avg_temp_week",           # mean daily temperature at user's most frequent district this week
+]
+
+# --- Feature contract for linear discrete-time models (D02A / D02B / D06A / D06B / D07A / D07B / D08A / D08B) ---
+# v2: added lag/delta/rolling (trajectory) + enrollment anchor features.
+dynamic_arm_features_linear = [
+  # --- core snapshot (v1) ---
+  "week",
+  "n_sessions_week",
+  "total_kwh_week",
+  "has_fault_week",
+  "recency",
+  "streak",
+  "log_kwh",
+  "location_group",
+  "tou_peak_fraction",
+  # --- v2: lag-1 (previous week state) ---
+  "lag1_n_sessions",
+  "lag1_total_kwh",
+  "lag1_fault_rate",
+  "lag1_recency",
+  # --- v2: delta (trend = current - previous) ---
+  "delta_n_sessions",
+  "delta_total_kwh",
+  "delta_fault_rate",
+  "delta_recency",
+  # --- v2: rolling 4-week trailing window ---
+  "roll4w_mean_n_sessions",
+  "roll4w_mean_kwh",
+  "roll4w_mean_fault_rate",
+  "roll4w_std_n_sessions",
+  # --- v2: enrollment anchor (user baseline, constant across panel rows) ---
+  "kwh_first_4_weeks",
+  "sessions_first_4_weeks",
+  "fault_rate_first_4_weeks",
+]
+
+# --- Feature contract for neural discrete-time models (D03A / D03B) ---
+# v2: same additions as linear, plus full behavioural signals.
+dynamic_arm_features_neural = [
+  # --- core snapshot (v1) ---
+  "week",
+  "n_sessions_week",
+  "total_kwh_week",
+  "avg_session_duration_min",
+  "has_fault_week",
+  "fault_rate_week",
+  "recency",
+  "streak",
+  "cumulative_sessions",
+  "avg_kwh_session",
+  "is_user_stop_rate",
+  "tou_peak_fraction",
+  "tou_super_peak_fraction",
+  "log_kwh",
+  "location_group",
+  # --- v2: lag-1 ---
+  "lag1_n_sessions",
+  "lag1_total_kwh",
+  "lag1_fault_rate",
+  "lag1_recency",
+  "lag1_avg_kwh_session",
+  "lag1_user_stop_rate",
+  # --- v2: delta ---
+  "delta_n_sessions",
+  "delta_total_kwh",
+  "delta_fault_rate",
+  "delta_recency",
+  # --- v2: rolling 4-week ---
+  "roll4w_mean_n_sessions",
+  "roll4w_mean_kwh",
+  "roll4w_mean_fault_rate",
+  "roll4w_std_n_sessions",
+  # --- v2: enrollment anchor ---
+  "kwh_first_4_weeks",
+  "sessions_first_4_weeks",
+  "fault_rate_first_4_weeks",
+  "is_user_stop_rate_first_4_weeks",
+]
+
+[catboost]
+# Categorical feature names passed to CatBoost via cat_features parameter (D08A / D08B).
+cat_features = ["location_group", "district_name"]
+
+[fault_features]
+# Binary fault-type flags available as individual model inputs and ablation targets.
+fault_flags = [
+  "is_nonsystem_fault",
+  "is_system_issue",
+  "is_EV_fault",
+  "is_other_fault",
+]
+# Aggregated flags used in weekly aggregation.
+fault_weekly_features = [
+  "nonsystem_fault_rate_week",
+  "system_issue_rate_week",
+  "ev_fault_rate_week",
+  "other_fault_rate_week",
+]
+
+[ablation]
+# Feature groups for Stage F ablation experiments.
+# Removing a group means dropping all features in that list.
+weather_features = [
+  "avg_temp_first_4_weeks",
+  "avg_temp_week",
+]
+tou_features = [
+  "tou_peak_fraction",
+  "tou_super_peak_fraction",
+]
+fault_type_features = [
+  "nonsystem_fault_rate_week",
+  "system_issue_rate_week",
+  "ev_fault_rate_week",
+  "other_fault_rate_week",
+  "fault_rate_week",
+  "has_fault_week",
+]
+
+# Churn threshold sensitivity: full pipeline re-run for each value.
+# Values must match churn_gap_sensitivity_days in benchmark_shared_config_ev.toml.
+churn_threshold_days = [60, 90, 120]
+
+# Competing risks (D18) operationalisation variants.
+# Each variant redefines which end_cause values constitute Cause 2 (structural churn).
+[ablation.competing_risks_variants]
+all_faults      = ["is_nonsystem_fault", "is_EV_fault", "is_system_issue", "is_other_fault"]
+ev_side_only    = ["is_EV_fault"]
+infra_side_only = ["is_nonsystem_fault", "is_system_issue"]
+
+# ---------------------------------------------------------------------------
+# D04b — Cox PH with Gaussian frailty (spatial clustering by charging post)
+# ---------------------------------------------------------------------------
+[cox_frailty]
+# Column used to define frailty clusters.
+cluster_column = "Charging Post ID"
+# Frailty distribution. "gaussian" = shared Gaussian (log-normal frailty).
+frailty_distribution = "gaussian"
+# Perform likelihood ratio test against standard Cox (D04).
+# If p > lrt_alpha, frailty variance is not significant and D04b result is
+# reported as a robustness check only.
+run_lrt_vs_d04 = true
+lrt_alpha = 0.05
+# Features used in D04b (same as D04 comparable window).
+# Inherited from feature_contract.main_enrollment_window_features.
+use_main_enrollment_window_features = true
+
+# ---------------------------------------------------------------------------
+# D17 — Cure mixture model
+# Activated only if Stage A.5 detects KM plateau > cure_fraction_min_threshold
+# (see benchmark_shared_config_ev.toml [eda] section).
+# ---------------------------------------------------------------------------
+[cure_mixture]
+# Implementation library. "flexsurvcure" (R via rpy2) or "smcure" (Python port).
+method = "flexsurvcure"
+# Parametric family for the latency distribution (uncured fraction).
+latency_distribution = "weibull"
+# Number of bootstrap resamples for cure fraction CI.
+bootstrap_n = 100
+# Random seed for bootstrap (inherits from [benchmark].seed if not set).
+bootstrap_seed = 42
+# Features used in the logistic mixture component (who is cured?).
+# These are static enrollment-level features.
+cure_logistic_features = [
+  "location_group",
+  "district_name",
+  "first_session_month",
+  "kwh_first_4_weeks",
+  "sessions_first_4_weeks",
+  "avg_temp_first_4_weeks",
+]
+# Features used in the latency component (when does the uncured fraction churn?).
+# These are the same as main_enrollment_window_features.
+cure_latency_features_inherit = "main_enrollment_window_features"
+
+# ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# D03c — PC-Hazard (Kvamme & Borgan 2019, arXiv:1910.06724)
+# pycox.models.PCHazard — neural piecewise-constant hazard
+# Same feature contract as D03A (temporal_features_discrete).
+# ---------------------------------------------------------------------------
+[pc_hazard]
+num_durations = 50           # number of piecewise intervals
+duration_scheme = "quantiles"  # "quantiles" | "equidistant"
+# Architecture mirrors D03A base setup to keep comparisons fair.
+hidden_layers = [64, 32]
+dropout = 0.2
+lr = 1e-3
+epochs = 50
+batch_size = 256
+
+# ---------------------------------------------------------------------------
+# D04c — Time-Varying Cox (Andersen-Gill counting-process)
+# lifelines.CoxTimeVaryingFitter — bridge between Família A and Família B
+# Uses ev_panel_weekly with (id, start, stop, delta) counting-process format.
+# ---------------------------------------------------------------------------
+[tv_cox]
+penalizer = 0.1     # L2 Ridge regularisation
+l1_ratio  = 0.0     # 0.0 = pure Ridge; 1.0 = pure Lasso
+# Interval columns as produced by ev_bench_B feature engineering.
+start_col = "week_start"
+stop_col  = "week_stop"
+event_col = "delta_binary"
+
+# ---------------------------------------------------------------------------
+# D18 — Fine & Gray subdistribution hazard (competing risks)
+# Event coding is defined in benchmark_shared_config_ev.toml [competing_risks].
+# ---------------------------------------------------------------------------
+[fine_gray]
+# Competing risk cause labels for reporting.
+cause_labels = {"1" = "Volitional churn", "2" = "Structural churn"}
+# Run Gray's test for equality of cause-specific CIFs across location_group.
+run_gray_test = true
+gray_test_stratify_by = "location_group"
+# Evaluation metric reported per cause.
+per_cause_metrics = ["cindex", "calibration_auc"]
+# Features used (static enrollment-level; from [competing_risks].fine_gray_static_features).
+use_fine_gray_static_features = true

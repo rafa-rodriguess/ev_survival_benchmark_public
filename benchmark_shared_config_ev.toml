@@ -1,0 +1,147 @@
+# EV Charging Survival Benchmark — shared runtime configuration.
+# Consumed by every pipeline stage (A through G).
+# Values marked as paper-aligned must not be changed after Stage C runs,
+# because they affect benchmark reproducibility.
+
+[paths]
+# Raw CSV files extracted from Dataset.zip (Figshare figshare.28182251.v3).
+data_dir      = "raw_data/Dataset"
+output_dir    = "outputs_ev"
+tables_subdir = "tables"
+figures_subdir = "figures"
+models_subdir = "models"
+metadata_subdir = "metadata"
+data_output_subdir = "data"
+duckdb_filename = "ev_benchmark.duckdb"
+
+[raw_data]
+# Exact filenames inside data_dir.
+charging_file = "Charging_Data.csv"
+weather_file  = "Weather_Data.csv"
+tou_file      = "Time-of-use_Price.csv"
+# GBK encoding confirmed from raw files — do NOT change to utf-8.
+csv_encoding  = "gbk"
+
+[benchmark]
+# Random seed — paper-aligned and locked.
+seed = 42
+# Train/test split proportion — paper-aligned and locked.
+test_size = 0.30
+# Validation split proportion — carved from train set for ensemble selection.
+# The test set remains exactly the same 16,830 users (test_size=0.30).
+val_size = 0.15
+# Number of quantile bins for temporal stratification.
+temporal_buckets_q = 4
+# Comparable early-window length in weeks — paper-aligned and locked.
+early_window_weeks = 4
+# Unit of analysis for the survival framing.
+unit_of_analysis  = "user"
+# Temporal granularity of the person-period panel.
+time_granularity  = "weekly"
+# Event definition for Framing B (primary framing).
+event_definition  = "User churn: gap > churn_gap_days without a new charging session"
+
+[churn]
+# Days of inactivity that define a churn event (Framing B).
+# Preliminary value — finalised after Stage A.5 gap-distribution EDA.
+# Paper-aligned and locked after EDA validation.
+churn_gap_days = 90
+# Sensitivity grid for Stage F churn threshold ablation.
+# Full pipeline is re-run for each value; champion model ranking is compared.
+churn_gap_sensitivity_days = [60, 90, 120]
+
+[cohort]
+# Administrative censoring window for Framing B.
+# Users with first session before cohort_start are excluded.
+# All users still active at cohort_end are censored (delta = 0).
+cohort_start = "2020-01-01"   # first full calendar year
+cohort_end   = "2021-12-31"   # last day in the dataset
+
+[keys]
+# Primary key — one row per user in the enrollment backbone.
+user_key = ["UserID"]
+
+[tou_tiers]
+# Time-of-use electricity price tiers (Yuan/kWh).
+# Used by tou_tier() helper in util.py.
+# Tier boundaries are half-open intervals: [start, end).
+off_peak_price  = 0.3784
+peak_price      = 0.9014
+super_peak_price = 1.2064
+
+off_peak_windows  = ["00:00-08:00", "11:00-13:00", "22:00-23:59"]
+peak_windows      = ["08:00-11:00", "13:00-19:00", "21:00-22:00"]
+super_peak_window = "19:00-21:00"
+
+[location_groups]
+# Mapping from raw "Location Information" values to the 6-level grouped variable
+# used for stratification throughout the benchmark.
+# Used by location_group() helper in util.py.
+Highway             = ["Expressway Service District A", "Expressway Service District B", "Expressway Service District C"]
+Transit             = ["Bus Station"]
+Urban_commercial    = ["Shopping Mall", "Tourist Attraction", "Wholesale Market"]
+Institutional       = ["Government Agency"]
+Industrial_business = ["Financial Industrial Park", "Industrial Park", "Technology Park"]
+Leisure             = ["Park A", "Park B"]
+
+[runtime]
+cpu_cores = 8
+tuning_parallel_backend = "processes"
+
+# ---------------------------------------------------------------------------
+# Stage A.5 — EDA gate parameters
+# These values control decisions made during pre-modelling EDA.
+# Do NOT change after Stage A.5 runs and its eda_summary.json is written.
+# ---------------------------------------------------------------------------
+[eda]
+# If the fraction of users who return after a >churn_gap_days gap exceeds this
+# threshold, a recurrent-event secondary analysis is added alongside the
+# primary absorbing-event benchmark.
+revisit_rate_threshold = 0.10
+
+# Date used as the COVID structural break candidate in the Chow test.
+# 2020-01-23 = first national lockdown announcement in China.
+covid_breakpoint_date = "2020-01-23"
+
+# p-value threshold for the Chow test. If p < covid_chow_alpha, the COVID
+# period is treated as a structural break (not merely a covariate) in Stage E.
+covid_chow_alpha = 0.05
+
+# Minimum KM survival plateau (estimated S(t_max)) above which we conclude
+# a non-negligible cure fraction exists and D17 is activated.
+# If KM_plateau < cure_fraction_min_threshold, D17 is skipped.
+cure_fraction_min_threshold = 0.05
+
+# Number of bootstrap resamples for the cure fraction confidence interval (D17).
+cure_fraction_bootstrap_n = 100
+
+# Kendall tau threshold above which a feature pair is flagged as
+# multicollinear and reported in the EDA summary.
+kendall_multicollinearity_threshold = 0.70
+
+# ---------------------------------------------------------------------------
+# Competing risks event coding — Framing B with D18 (Fine & Gray)
+# delta_competing codes the reason for churn:
+#   0 = censored (still active at cohort_end)
+#   1 = volitional churn  (user chose to stop)
+#   2 = structural churn  (infrastructure or EV fault drove the user away)
+# A session is classified as structural if the last session before the
+# churn gap has is_nonsystem_fault=1 OR is_EV_fault=1 OR is_system_issue=1.
+# Otherwise it is classified as volitional.
+# ---------------------------------------------------------------------------
+[competing_risks]
+delta_censored    = 0
+delta_volitional  = 1   # last session: is_user_stop=1 or is_full_charge=1
+delta_structural  = 2   # last session: fault flag = 1
+
+# Features used exclusively in D18 (Fine & Gray).
+# Must already exist in ev_panel_weekly or ev_enrollment_static.
+fine_gray_static_features = [
+  "location_group",
+  "district_name",
+  "first_session_month",
+  "kwh_first_4_weeks",
+  "sessions_first_4_weeks",
+  "avg_temp_first_4_weeks",
+  "fault_rate_first_4_weeks",
+]
