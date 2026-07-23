@@ -6,7 +6,8 @@ Charging posts,92
 Districts,"3 (Nanhu, Tongxiang, Xiuzhou)"
 Location groups,6
 Observation window,2020-01-01 -> 2021-12-31
-Train users,"30,854 (70%) - churn rate: 76.7%"
+Train users,"30,854 (55%) - churn rate: 76.7%"
+Val users,"8,415 (15%) - ensemble selection and meta-learner"
 Test users,"16,830 (30%) - churn rate: 76.7%"
 Split stratification,"delta x location_group, seed = 42"
 Revisit rate after churn,12.1%

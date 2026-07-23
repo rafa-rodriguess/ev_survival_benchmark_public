@@ -4,8 +4,8 @@
     "model_label": "PC-Hazard",
     "n_candidates": 12,
     "criterion": "val_ci",
-    "val_score_min": 0.7130618039316546,
-    "val_score_max": 0.7147455659748425,
+    "val_score_min": 0.6447253314192145,
+    "val_score_max": 0.6722931293600413,
     "higher_is_better": true,
     "selected_candidate_id": 10,
     "selected_config_json": "{\"hidden_layers\": \"[256, 128, 64]\", \"dropout\": 0.3, \"lr\": 0.0005, \"batch_size\": 256, \"epochs\": 80}"

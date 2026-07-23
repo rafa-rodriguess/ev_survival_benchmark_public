@@ -22,9 +22,12 @@ gap > 90 days). In reality a minority of users reactivate. This script:
 Outputs:
   outputs_ev/paper_source/tables/table_recurrence_summary.csv
   outputs_ev/paper_source/tables/table_recurrent_ag_hr.csv
+  outputs_ev/paper_source/tables/table_reentry_censoring.csv
+  outputs_ev/paper_source/json/recurrent_ag_dims.json
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import duckdb
@@ -35,6 +38,7 @@ from sksurv.metrics import concordance_index_censored
 ROOT = Path(__file__).resolve().parent
 DUCKDB = ROOT / "outputs_ev" / "ev_benchmark.duckdb"
 TABLES_DIR = ROOT / "outputs_ev" / "paper_source" / "tables"
+JSON_DIR = ROOT / "outputs_ev" / "paper_source" / "json"
 GAP_DAYS = 90.0
 
 
@@ -96,10 +100,20 @@ def main() -> None:
     en["event_reentry"] = en["event"].where(~en["UserID"].isin(reversible_ids), 0)
     c_en_re = harrell(en["event_reentry"], en["duration"], en["calibrated_risk_52w"])
     n_relabel_tv = int(tv["UserID"].isin(reversible_ids).sum())
-    print(f"reversible users in test set: TV-Cox={n_relabel_tv}, "
-          f"E5={int(en['UserID'].isin(reversible_ids).sum())}")
+    n_relabel_e5 = int(en["UserID"].isin(reversible_ids).sum())
+    print(f"reversible users in test set: TV-Cox={n_relabel_tv}, E5={n_relabel_e5}")
     print(f"TV-Cox : C_absorbing={c_tv_abs:.4f}  C_reentry-censored={c_tv_re:.4f}  dC={c_tv_re-c_tv_abs:+.4f}")
     print(f"E5 Ens.: C_absorbing={c_en_abs:.4f}  C_reentry-censored={c_en_re:.4f}  dC={c_en_re-c_en_abs:+.4f}")
+    reentry = pd.DataFrame([
+        {"model": "TV-Cox", "n_reversible_test": n_relabel_tv,
+         "c_absorbing": round(c_tv_abs, 4), "c_reentry_censored": round(c_tv_re, 4),
+         "delta_c": round(c_tv_re - c_tv_abs, 4)},
+        {"model": "E5 Ensemble", "n_reversible_test": n_relabel_e5,
+         "c_absorbing": round(c_en_abs, 4), "c_reentry_censored": round(c_en_re, 4),
+         "delta_c": round(c_en_re - c_en_abs, 4)},
+    ])
+    reentry.to_csv(TABLES_DIR / "table_reentry_censoring.csv", index=False)
+    print(f"WROTE {TABLES_DIR / 'table_reentry_censoring.csv'}")
 
     # ---- (3) Andersen-Gill recurrent-event model ----
     print("\n=== (3) Andersen-Gill recurrent-event Cox model ===")
@@ -136,10 +150,20 @@ def main() -> None:
         hr.to_csv(TABLES_DIR / "table_recurrent_ag_hr.csv", index=False)
         n_events = int(design["event"].sum())
         n_intervals = len(design)
-        n_subj = design["UserID"].nunique()
+        n_subj = int(design["UserID"].nunique())
         print(f"AG model: {n_subj:,} subjects, {n_intervals:,} at-risk intervals, "
               f"{n_events:,} recurrent long-gap events")
         print(hr.round(4).to_string(index=False))
+        JSON_DIR.mkdir(parents=True, exist_ok=True)
+        ag_dims = {
+            "n_subjects": n_subj,
+            "n_intervals": n_intervals,
+            "n_events": n_events,
+            "gap_days": GAP_DAYS,
+            "penalizer": 0.01,
+        }
+        (JSON_DIR / "recurrent_ag_dims.json").write_text(json.dumps(ag_dims, indent=2) + "\n")
+        print(f"WROTE {JSON_DIR / 'recurrent_ag_dims.json'}")
     except Exception as exc:  # pragma: no cover
         print(f"AG model FAILED: {exc}")
 

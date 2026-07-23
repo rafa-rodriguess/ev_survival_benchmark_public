@@ -1,0 +1,20 @@
+{
+  "panel_total_rows": 310848,
+  "panel_train_val_rows": 218047,
+  "panel_inactive_rows": 174772,
+  "panel_inactive_pct": 56.2,
+  "dca_n_users_w12": 14059,
+  "fine_gray_c_index_cause1": 0.5414,
+  "tvcox_ibs": 0.0924,
+  "ag_n_subjects": 32061,
+  "ag_n_intervals": 383913,
+  "ag_n_events": 8356,
+  "tvcox_n_reversible_test": 2035,
+  "tvcox_c_absorbing": 0.8353,
+  "tvcox_c_reentry_censored": 0.8031,
+  "tvcox_delta_c": -0.0322,
+  "e5_n_reversible_test": 2035,
+  "e5_c_absorbing": 0.8312,
+  "e5_c_reentry_censored": 0.7921,
+  "e5_delta_c": -0.0391
+}

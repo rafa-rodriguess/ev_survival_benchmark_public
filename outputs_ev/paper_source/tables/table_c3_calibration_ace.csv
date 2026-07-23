@@ -1,7 +1,7 @@
 Model,Horizon (weeks),ACE
-PCHazard,12,0.0193
-PCHazard,24,0.0223
-PCHazard,52,0.0121
+PCHazard,12,0.0805
+PCHazard,24,0.1463
+PCHazard,52,0.1337
 DeepSurv,12,0.0966
 DeepSurv,24,0.0766
 DeepSurv,52,0.0487

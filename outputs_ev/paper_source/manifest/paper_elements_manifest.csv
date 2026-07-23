@@ -3,7 +3,8 @@ order,section,title,kind,status,outputs,source,builder
 2,§2,Table 1 — Related benchmarks (tab:related),table,implemented,tables/table_1_related_benchmarks.csv,paper-facing comparative table,build_table_1_related_benchmarks
 3,§3.1,Dataset paragraph scalars,scalar bundle,implemented,json/003_dataset_scalars.json,outputs_ev/eda/eda_summary.json + data csv,build_dataset_scalars
 4,§3.1,Table 2 — Dataset summary (tab:dataset),table,implemented,tables/table_2_dataset_summary.csv,EDA summary + train/test csv,build_table_2_dataset_summary
-5,§3.1,Figure 1 — KM global + location (fig:km),figure,implemented,figures/figure_1_km_global_location.png,outputs_ev/eda/*.png,build_figure_1_km
+5,§3.1,Figure 1A — KM global (fig:km),figure,implemented,figures/figure_1a_km_global.png,outputs_ev/eda/*.png,build_figure_1_km
+5,§3.1,Figure 1B — KM by location (fig:km),figure,implemented,figures/figure_1b_km_location_group.png,outputs_ev/eda/*.png,build_figure_1_km
 6,§3.2,Survival framing scalars,scalar bundle,implemented,json/006_survival_framing.json,EDA summary,build_survival_framing_scalars
 7,§3.4,Feature block counts,scalar bundle,implemented,json/007_feature_block_counts.json,feature manifests,build_feature_block_counts
 8,§3.4,Table B1 inline — Block 1 static features (tab:block1),table,implemented,tables/appendix_b2_family_b_features.csv,ev_d05_feature_manifest,build_appendix_b1_b2

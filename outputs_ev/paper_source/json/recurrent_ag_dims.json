@@ -1,0 +1,7 @@
+{
+  "n_subjects": 32061,
+  "n_intervals": 383913,
+  "n_events": 8356,
+  "gap_days": 90.0,
+  "penalizer": 0.01
+}

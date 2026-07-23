@@ -166,6 +166,8 @@ PAPER_ELEMENTS: list[PaperElement] = [
     # ── GRP-3: Ablation no-recency+regularity + Early-exit masking ──────────
     PaperElement(66, "§5.2", "Table 6b — Ablation no-recency+regularity (tab:ablation-nrr)",  "table", "implemented", "tables/table_6b_ablation_no_recency_regularity.csv", "ev_f1_ablation_d04c + ev_f1_ablation_d03c",  "build_table_ablation_no_recency_regularity"),
     PaperElement(67, "§5.1", "Table — Early-exit masking C-index (tab:early-exit-masking)",   "table", "implemented", "tables/table_early_exit_masking.csv",                "ev_early_exit_masked_cindex",                 "build_table_early_exit_masking"),
+    # ── Prose scalars + anomaly distribution (materialised for paper↔code guard) ──
+    PaperElement(68, "§3.1/App C", "Prose scalars + anomaly distribution (tab:anomaly-distribution)", "scalar bundle", "implemented", "json/008_prose_scalars.json;tables/table_anomaly_distribution.csv", "ev_panel_weekly + raw_transactions + primary metrics", "build_prose_scalars_and_anomaly"),
 ]
 
 
@@ -505,9 +507,14 @@ def build_dataset_scalars() -> None:
 def build_table_2_dataset_summary() -> None:
     eda = json.loads((OUTPUTS_ROOT / "eda" / "eda_summary.json").read_text())
     train_df = pd.read_csv(OUTPUTS_ROOT / "data" / "ev_enrollment_static_train.csv")
+    val_df = pd.read_csv(OUTPUTS_ROOT / "data" / "ev_enrollment_static_val.csv")
     test_df = pd.read_csv(OUTPUTS_ROOT / "data" / "ev_enrollment_static_test.csv")
     train_event = get_split_event_series(train_df)
     test_event = get_split_event_series(test_df)
+    # Percentages are derived from the actual modelling-cohort partition
+    # (train + val + test) so they stay consistent with the counts.
+    n_total = len(train_df) + len(val_df) + len(test_df)
+    pct = lambda n: f"{round(100 * n / n_total)}%"
     table = pd.DataFrame(
         [
             ("Sessions (total)", "441,077"),
@@ -517,8 +524,9 @@ def build_table_2_dataset_summary() -> None:
             ("Districts", "3 (Nanhu, Tongxiang, Xiuzhou)"),
             ("Location groups", "6"),
             ("Observation window", "2020-01-01 -> 2021-12-31"),
-            ("Train users", f"{len(train_df):,} (70%) - churn rate: {100*train_event.mean():.1f}%"),
-            ("Test users", f"{len(test_df):,} (30%) - churn rate: {100*test_event.mean():.1f}%"),
+            ("Train users", f"{len(train_df):,} ({pct(len(train_df))}) - churn rate: {100*train_event.mean():.1f}%"),
+            ("Val users", f"{len(val_df):,} ({pct(len(val_df))}) - ensemble selection and meta-learner"),
+            ("Test users", f"{len(test_df):,} ({pct(len(test_df))}) - churn rate: {100*test_event.mean():.1f}%"),
             ("Split stratification", "delta x location_group, seed = 42"),
             ("Revisit rate after churn", f"{100*eda['gap_analysis']['revisit_rate']:.1f}%"),
         ],
@@ -2377,6 +2385,113 @@ def build_table_label_sensitivity_retrain() -> None:
         con.close()
 
 
+def build_prose_scalars_and_anomaly() -> None:
+    """Materialise prose-only numbers that previously lived only in the paper
+    (panel dims, DCA n@W12, Fine–Gray cause-1 C, TV-Cox IBS) plus the
+    anomaly-exclusion distribution tables (location + calendar month).
+    """
+    con = connect()
+    panel_total = int(con.execute("SELECT COUNT(*) FROM ev_panel_weekly").fetchone()[0])
+    panel_train_val = int(con.execute(
+        """
+        SELECT COUNT(*) FROM ev_panel_weekly p
+        WHERE p.UserID IN (
+            SELECT UserID FROM ev_train_ids
+            UNION
+            SELECT UserID FROM ev_enrollment_static_val
+        )
+        """
+    ).fetchone()[0])
+    panel_inactive = int(con.execute(
+        "SELECT COUNT(*) FROM ev_panel_weekly WHERE n_sessions_week = 0"
+    ).fetchone()[0])
+    dca_n = int(con.execute(
+        """
+        SELECT COUNT(*) FROM ev_d04c_test_predictions d04
+        JOIN ev_d19e5_test_predictions e5 ON d04.UserID = e5.UserID
+        JOIN ev_d21_test_predictions d21
+          ON d04.UserID = d21.UserID AND d21.horizon_weeks = 12
+        WHERE d21.label IS NOT NULL
+        """
+    ).fetchone()[0])
+    tvcox_ibs = float(con.execute(
+        "SELECT metric_value FROM ev_d04c_primary_metrics WHERE metric_name = 'ibs'"
+    ).fetchone()[0])
+    loc = con.execute(
+        """
+        SELECT location_group AS location_group,
+               SUM(CASE WHEN is_abnormal = 1 THEN 1 ELSE 0 END)::BIGINT AS excl,
+               COUNT(*)::BIGINT AS total,
+               ROUND(100.0 * SUM(CASE WHEN is_abnormal = 1 THEN 1 ELSE 0 END)
+                     / COUNT(*), 1) AS pct
+        FROM raw_transactions
+        GROUP BY 1
+        ORDER BY pct DESC
+        """
+    ).fetchdf()
+    by_month = con.execute(
+        """
+        SELECT strftime("Order creation time", '%Y-%m') AS month,
+               SUM(CASE WHEN is_abnormal = 1 THEN 1 ELSE 0 END)::BIGINT AS excl
+        FROM raw_transactions
+        GROUP BY 1
+        ORDER BY 1
+        """
+    ).fetchdf()
+    con.close()
+
+    # Fine–Gray cause-1 C-index (metadata written by D18)
+    d18_cfg = json.loads((OUTPUTS_ROOT / "metadata" / "ev_d18_config.json").read_text())
+    fg_cause1 = float(d18_cfg["c_index_cause1"])
+
+    # Optional AG / reentry artefacts from Stage K (if already run)
+    ag_path = JSON_DIR / "recurrent_ag_dims.json"
+    reentry_path = TABLES_DIR / "table_reentry_censoring.csv"
+    ag = json.loads(ag_path.read_text()) if ag_path.exists() else {}
+    reentry = {}
+    if reentry_path.exists():
+        rdf = pd.read_csv(reentry_path)
+        for _, row in rdf.iterrows():
+            key = "tvcox" if "TV-Cox" in str(row["model"]) else "e5"
+            reentry[f"{key}_n_reversible_test"] = int(row["n_reversible_test"])
+            reentry[f"{key}_c_absorbing"] = float(row["c_absorbing"])
+            reentry[f"{key}_c_reentry_censored"] = float(row["c_reentry_censored"])
+            reentry[f"{key}_delta_c"] = float(row["delta_c"])
+
+    payload = {
+        "panel_total_rows": panel_total,
+        "panel_train_val_rows": panel_train_val,
+        "panel_inactive_rows": panel_inactive,
+        "panel_inactive_pct": round(100.0 * panel_inactive / panel_total, 1),
+        "dca_n_users_w12": dca_n,
+        "fine_gray_c_index_cause1": round(fg_cause1, 4),
+        "tvcox_ibs": round(tvcox_ibs, 4),
+        "ag_n_subjects": ag.get("n_subjects"),
+        "ag_n_intervals": ag.get("n_intervals"),
+        "ag_n_events": ag.get("n_events"),
+        **reentry,
+    }
+    write_json(payload, JSON_DIR / "008_prose_scalars.json")
+
+    # Paper-facing labels (hyphenated) for location groups
+    loc_label = {
+        "Urban_commercial": "Urban-commercial",
+        "Industrial_business": "Industrial-business",
+    }
+    loc["location_group"] = loc["location_group"].map(lambda x: loc_label.get(x, x))
+    total_excl = int(loc["excl"].sum())
+    total_n = int(loc["total"].sum())
+    loc_out = loc.copy()
+    loc_out.loc[len(loc_out)] = {
+        "location_group": "Total",
+        "excl": total_excl,
+        "total": total_n,
+        "pct": round(100.0 * total_excl / total_n, 1),
+    }
+    write_df(loc_out, TABLES_DIR / "table_anomaly_distribution.csv")
+    write_df(by_month, TABLES_DIR / "table_anomaly_by_month.csv")
+
+
 def build_table_e7_ace_dcal() -> None:
     """GRP-1: ACE + d-calibration per horizon — E7 extended calibration output.
 
@@ -2474,6 +2589,7 @@ BUILDERS: dict[str, Callable[[], None]] = {
     "build_table_p6_calibration_split":      build_table_p6_calibration_split,
     "build_table_label_sensitivity_retrain": build_table_label_sensitivity_retrain,
     "build_table_e7_ace_dcal":               build_table_e7_ace_dcal,
+    "build_prose_scalars_and_anomaly":       build_prose_scalars_and_anomaly,
 }
 
 

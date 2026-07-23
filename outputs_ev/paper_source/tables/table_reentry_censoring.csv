@@ -1,0 +1,3 @@
+model,n_reversible_test,c_absorbing,c_reentry_censored,delta_c
+TV-Cox,2035,0.8353,0.8031,-0.0322
+E5 Ensemble,2035,0.8312,0.7921,-0.0391

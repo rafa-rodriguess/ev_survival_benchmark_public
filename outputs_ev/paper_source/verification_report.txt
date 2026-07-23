@@ -1,0 +1,42 @@
+==============================================================================
+PAPER <-> CODE NUMBER VERIFICATION
+==============================================================================
+tex file            : /Users/rafars/ev_survival_benchmark-2/paper3/paper2.tex
+total numeric tokens: 1837
+  PASS (traced)     : 1602
+  ALLOWLIST         : 235
+  UNVERIFIED        : 0
+  FAIL (drift)      : 0
+tables checked      : 27
+inline registry     : 27/27 PASS
+
+-- inline registry (substantive prose numbers) --
+  [PASS] ensemble C-index: tex=0.8926 src=0.8926 (integrity.ensemble_c_e5)
+  [PASS] mean deltaC C2: tex=-0.119 src=-0.1189 (rq8.delta_c2_c1_mean)
+  [PASS] max|deltaC| C2: tex=0.292 src=0.2919 (rq8.delta_c2_c1_max_abs)
+  [PASS] n rank-stable C1<->C2: tex=1 src=1 (rq8.n_rank_stable_c1c2)
+  [PASS] n models C1: tex=24 src=24 (rq8.n_models_c1)
+  [PASS] sessions total: tex=441077 src=441077 (dataset.sessions_total)
+  [PASS] anomalous excluded: tex=81934 src=81934 (dataset.sessions_anomalous_excluded)
+  [PASS] users cohort: tex=56115 src=56115 (dataset.users_cohort)
+  [PASS] charging posts: tex=92 src=92 (dataset.charging_posts)
+  [PASS] train users: tex=30854 src=30854 (dataset.train_users)
+  [PASS] test users: tex=16830 src=16830 (dataset.test_users)
+  [PASS] revisit rate: tex=12.1 src=12.13 (dataset.revisit_rate*100)
+  [PASS] permutation sigma: tex=101.3 src=101.3 (integrity.perm_sigma)
+  [PASS] event rate: tex=0.7673 src=0.7673 (integrity.event_rate)
+  [PASS] n revisit users: tex=6809 src=6809 (framing.n_revisit_users)
+  [PASS] panel total rows: tex=310848 src=310848 (prose.panel_total_rows)
+  [PASS] panel train+val rows: tex=218047 src=218047 (prose.panel_train_val_rows)
+  [PASS] panel inactive rows: tex=174772 src=174772 (prose.panel_inactive_rows)
+  [PASS] DCA n users W12: tex=14059 src=14059 (prose.dca_n_users_w12)
+  [PASS] Fine-Gray cause1 C: tex=0.5414 src=0.5414 (prose.fine_gray_c_index_cause1)
+  [PASS] TV-Cox IBS: tex=0.0924 src=0.0924 (prose.tvcox_ibs)
+  [PASS] AG n subjects: tex=32061 src=32061 (prose.ag_n_subjects)
+  [PASS] AG n intervals: tex=383913 src=383913 (prose.ag_n_intervals)
+  [PASS] AG n events: tex=8356 src=8356 (prose.ag_n_events)
+  [PASS] reentry n reversible test: tex=2035 src=2035 (prose.tvcox_n_reversible_test)
+  [PASS] reentry TV-Cox deltaC: tex=-0.032 src=-0.0322 (prose.tvcox_delta_c)
+  [PASS] reentry E5 deltaC: tex=-0.039 src=-0.0391 (prose.e5_delta_c)
+
+VERDICT: PASS
