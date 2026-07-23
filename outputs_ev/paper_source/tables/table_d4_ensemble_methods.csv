@@ -1,0 +1,7 @@
+ID,Method name,Trained,Meta-learner,Parameters,Description,Configs evaluated
+E1,Simple Average,False,—,unweighted mean,Unweighted mean of selected model lp scores. No training required.,54
+E2,C-index Weighted Average,False,—,weights ∝ exp(val_cindex); softmax-normalized,Weighted mean: weights ∝ val C-index (softmax-normalized so that better models receive exponentially higher weight). No,54
+E3,Rank-Weighted Average,False,—,weights ∝ 1/rank(val_cindex),"Weights ∝ 1/(rank by val C-index), normalized to sum to 1. Robust to outlier metric values. No training.",54
+E4,Ridge-Cox,True,CoxnetSurvivalAnalysis (sksurv),"l1_ratio=1e-04, n_alphas=20, cv=3-fold",CoxnetSurvivalAnalysis(l1_ratio=1e-4). Quasi-Ridge (near-L2) Cox meta-learner. Alpha selected by 3-fold GroupKFold CV on,54
+E5,ElasticNet-Cox,True,CoxnetSurvivalAnalysis (sksurv),"l1_ratio=0.5, n_alphas=20, cv=3-fold","CoxnetSurvivalAnalysis(l1_ratio=0.5). L1+L2 Cox meta-learner — sparsity-inducing, may select fewer base models. Alpha gr",54
+E6,Bayesian Model Averaging,False,—,Boltzmann T=0.1; w ∝ exp(ci/T),"Boltzmann weighting: w_i ∝ exp(c_index_i / T), T=0.1. Low temperature amplifies differences between models. No training.",54

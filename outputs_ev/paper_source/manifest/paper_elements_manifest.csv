@@ -1,0 +1,69 @@
+order,section,title,kind,status,outputs,source,builder
+1,§1,China EV market scale,scalar bundle,planned,json/001_intro_market_scale.json,REF-only; no data materialization,
+2,§2,Table 1 — Related benchmarks (tab:related),table,implemented,tables/table_1_related_benchmarks.csv,paper-facing comparative table,build_table_1_related_benchmarks
+3,§3.1,Dataset paragraph scalars,scalar bundle,implemented,json/003_dataset_scalars.json,outputs_ev/eda/eda_summary.json + data csv,build_dataset_scalars
+4,§3.1,Table 2 — Dataset summary (tab:dataset),table,implemented,tables/table_2_dataset_summary.csv,EDA summary + train/test csv,build_table_2_dataset_summary
+5,§3.1,Figure 1 — KM global + location (fig:km),figure,implemented,figures/figure_1_km_global_location.png,outputs_ev/eda/*.png,build_figure_1_km
+6,§3.2,Survival framing scalars,scalar bundle,implemented,json/006_survival_framing.json,EDA summary,build_survival_framing_scalars
+7,§3.4,Feature block counts,scalar bundle,implemented,json/007_feature_block_counts.json,feature manifests,build_feature_block_counts
+8,§3.4,Table B1 inline — Block 1 static features (tab:block1),table,implemented,tables/appendix_b2_family_b_features.csv,ev_d05_feature_manifest,build_appendix_b1_b2
+9,§3.4,Table B2 inline — Block 2 dynamic features (tab:block2),table,implemented,tables/appendix_b1_family_a_features.csv,feature manifests + grouping map,build_appendix_b1_b2
+10,§4.4,Table 4 — Evaluation metrics reference,table,implemented,tables/table_4_eval_metrics_reference.csv,static stage G definition,build_table_4_eval_reference
+11,§4.5,Table leaderboard-A — Family A (tab:leaderboard-A),table,implemented,tables/table_3_leaderboard.csv,DuckDB primary metrics,build_table_3_leaderboard
+12,§4.5,Table leaderboard-B — Family B (tab:leaderboard-B),table,implemented,tables/table_3_leaderboard.csv,DuckDB primary metrics,build_table_3_leaderboard
+13,§4.5,Table 3 — Leaderboard full (tab:leaderboard),table,implemented,tables/table_3_leaderboard.csv,DuckDB primary metrics,build_table_3_leaderboard
+14,§4.5,Table 5 — Ridge coefficients (tab:ensemble-coefs),table,implemented,tables/table_5_ridge_coefficients.csv,ev_d19b_model_weights,build_table_5_ridge_coefficients
+15,§4.6,Table 4b — Binary baseline by horizon (tab:binary-baseline),table,implemented,tables/table_4b_binary_baseline_by_horizon.csv,ev_d21_results + ev_d21_primary_metrics,build_binary_baseline_by_horizon
+16,§5,Table rq-map — RQ cross-reference (tab:rq-map),table,implemented,tables/table_rq_map.csv,static definition,build_table_rq_map
+17,§5.1,Figure C2 — Decision curves (fig:dca),figure,implemented,figures/figure_c2_decision_curves_w12.png,DuckDB test prediction tables,build_figure_c2_and_table_c4
+18,§5.2,Table 6 — TV-Cox ablation (tab:ablation-tvcox),table,implemented,tables/table_6_tvcox_ablation.csv,outputs_ev/ablation/ev_f_ablation_summary.csv,build_tables_6_7_8_from_ablation
+19,§5.2,Table 7 — PCHazard ablation (tab:ablation-pchazard),table,implemented,tables/table_7_pchazard_ablation.csv,outputs_ev/ablation/ev_f_ablation_summary.csv,build_tables_6_7_8_from_ablation
+20,§5.2,Figure G3a — SHAP beeswarm GBM-WH (fig:shap-gbm),figure,implemented,figures/figure_g3a_shap_beeswarm_gbmwh.png,outputs_ev/shap/shap_global_gbm.csv,build_shap_figures_and_tables
+21,§5.2,Figure G3b — SHAP beeswarm CB-WH (fig:shap-cb),figure,implemented,figures/figure_g3b_shap_beeswarm_cbwh.png,outputs_ev/shap/shap_global_cbm.csv,build_shap_figures_and_tables
+22,§5.2,Figure G3c — SHAP rank convergence (fig:shap-conv),figure,implemented,figures/figure_g3c_shap_convergence.png,outputs_ev/shap/*.csv,build_shap_figures_and_tables
+23,§5.2,Table G3 — SHAP top-10 (tab:shap-top10),table,implemented,tables/table_g3_shap_top10.csv,outputs_ev/shap/shap_global_gbm.csv + shap_global_cbm.csv,build_shap_figures_and_tables
+24,§5.3,Table 8 — DeepSurv ablation (tab:ablation-deepsurv),table,implemented,tables/table_8_deepsurv_ablation.csv,outputs_ev/ablation/ev_f_ablation_summary.csv,build_tables_6_7_8_from_ablation
+25,§5.4,Table 9 — LOO ensemble C1 (tab:loo),table,implemented,tables/table_9_loo_ensemble.csv,outputs_ev/ablation/ev_f3_loo_ensemble.csv,build_table_9_loo_ensemble
+65,§5.4,Table 9b — LOO ensemble tri-split C1/C2/C3 (tab:loo-split),table,implemented,tables/table_9b_loo_ensemble_split.csv,ev_f3_loo_ensemble + _c2 + _c3,build_table_9b_loo_ensemble_split
+26,§5.5,Table 10 — Stratified by location (tab:stratified-location),table,implemented,tables/table_10_cindex_by_location_type.csv,ev_e1 post-hoc audit table,build_stratified_tables_bundle
+27,§5.5,Table 11 — C-index by COVID cohort (tab:covid-cohort),table,implemented,tables/table_11_cindex_by_covid_cohort.csv,ev_e3 post-hoc audit table,build_stratified_tables_bundle
+28,§5.5,Table 12 — C-index by TOU profile (tab:tou-profile),table,implemented,tables/table_12_cindex_by_tou_profile.csv,ev_e4 post-hoc audit table,build_stratified_tables_bundle
+29,§5.5,Table 13 — C-index by temperature (tab:temp-quartile),table,implemented,tables/table_13_cindex_by_temperature_quartile.csv,ev_e2 post-hoc audit table,build_stratified_tables_bundle
+30,§5.6,Table — Fault × Engagement KM (tab:fault-engagement),table,implemented,tables/table_fault_engagement_km.csv,ev_fault_engagement_summary,build_table_fault_engagement
+31,§5.7,Table — Label sensitivity (tab:label-sensitivity),table,implemented,tables/table_label_sensitivity.csv,ev_enrollment_backbone + ev_dXX_test_predictions,build_label_sensitivity
+32,§5.7,Table — Time-dependent Uno AUC (tab:timedep-auc),table,implemented,tables/table_timedep_auc.csv,ev_enrollment_static_train + ev_d03c/d04c/d09/d15_test_predictions,build_timedependent_auc
+33,§5.8,Table — Group-wise calibration ACE (tab:groupwise-cal),table,implemented,tables/table_groupwise_calibration.csv,ev_enrollment_backbone + ev_d03c/d04c/d09/d15_test_predictions,build_groupwise_calibration
+60,§5.9,Table — Label sensitivity retrain (tab:label-sensitivity-retrain),table,pending,tables/table_label_sensitivity_retrain.csv,ev_d22_label_retrain_results,build_table_label_sensitivity_retrain
+64,§5.9,Table — Label sensitivity retrain cross-split (tab:label-sensitivity-cross-split),table,pending,tables/table_label_sensitivity_retrain_cross_split.csv,ev_d22_label_retrain_results + _c2 + _c3,build_table_label_sensitivity_retrain
+57,§5.X,Table RQ8a — C-index tri-split C1/C2/C3 (tab:validation-robustness),table,implemented,tables/table_rq8_validation_robustness.csv,_primary_metrics + _c2 + _c3 + ev_g01_split_comparison,build_table_rq8_validation_robustness
+58,§5.X,Table RQ8b — Delta & rank stability across splits (tab:rq8-delta),table,implemented,tables/table_rq8b_delta_rank.csv,_primary_metrics + _c2 + _c3 tables,build_table_rq8_validation_robustness
+61,§5.X,Table RQ8c — Bootstrap CI overlap C1/C2 (tab:ci-overlap),table,implemented,tables/table_rq8c_ci_overlap.csv,ev_g01_split_comparison,build_table_rq8_validation_robustness
+62,§5.X,Table RQ8d — Extended point-estimate leaderboard (tab:rq8-extended),table,implemented,tables/table_rq8d_extended.csv,ev_d20_split_comparison,build_table_rq8_validation_robustness
+63,§5.X,JSON RQ8 scalars (rq8_scalars.json),scalar bundle,implemented,json/rq8_scalars.json,_primary_metrics + g01 + c3 tables,build_table_rq8_validation_robustness
+34,App A,Table A1 — Tuned hyperparameters (tab:hyperparams-tuned),table,implemented,tables/appendix_a1_tuned_hyperparameters.csv,tuning tables + fixed metadata,build_appendix_a1
+35,App A,Table A2 — Library defaults,table,implemented,tables/appendix_a2_library_defaults.csv,static stage G definition,build_appendix_a2
+36,App A,DuckDB ev_g05_tuning_summary,scalar bundle,implemented,json/g05_tuning_summary.json,ev_dXX_tuning_results tables,build_tuning_summary
+37,App B,Table B1 — Family A features (tab:features-family-a),table,implemented,tables/appendix_b1_family_a_features.csv,feature manifests + grouping map,build_appendix_b1_b2
+38,App B,Table B2 — Family B features (tab:features-family-b),table,implemented,tables/appendix_b2_family_b_features.csv,ev_d05_feature_manifest,build_appendix_b1_b2
+39,App C,OOF protocol (text),text artifact,implemented,json/appendix_c_oof_protocol.json,ev_train_ids + ev_test_ids + split outputs,build_appendix_c_text_artifacts
+40,App C,Table C1 — Validation-to-test gap (tab:val-test-gap),table,implemented,tables/table_c1_val_test_gap.csv,tuning tables + primary metrics,build_table_c1_val_test_gap
+41,App C,Ensemble stability (text),text artifact,implemented,json/appendix_c_ensemble_stability.json,ev_d19b_config.json + next_paper.md,build_appendix_c_text_artifacts
+42,App C,Split audit (text),text artifact,implemented,json/appendix_c_split_audit.json,ev_split_audit.json + split csv outputs,build_appendix_c_text_artifacts
+43,App C,Table C2 — Bootstrap CI (tab:bootstrap-ci),table,implemented,tables/table_c2_bootstrap_ci.csv,ev_bootstrap_ci (all models),build_table_c2_bootstrap_ci
+44,App C,Figure C1 — Reliability diagrams (fig:reliability),figure,implemented,figures/figure_c1_calibration_reliability.png,DuckDB calibration bins + summaries,build_figure_c1_and_table_c3
+45,App C,Table C3 — Calibration ACE (tab:ace),table,implemented,tables/table_c3_calibration_ace.csv,DuckDB calibration summaries,build_figure_c1_and_table_c3
+61,App C,Table C3a — ACE + d-calibração por horizonte (tab:ace-by-horizon),table,pending,tables/table_c3a_ace_by_horizon.csv,ev_e7_ace_by_horizon + ev_e7_dcalibration,build_table_e7_ace_dcal
+59,App C,Table C3b — Calibração ACE + d-cal tri-split C1/C2/C3 (tab:ace-split),table,implemented,tables/table_c3b_calibration_split.csv,ev_e7_calibration_summary + _c2 + _c3,build_table_p6_calibration_split
+46,App C,Table C4 — Net benefit (tab:net-benefit),table,implemented,tables/table_c4_net_benefit_w12.csv,DuckDB test prediction tables,build_figure_c2_and_table_c4
+47,App C,JSON — Integrity checks scalars,scalar bundle,implemented,json/appendix_c_integrity_checks.json,ev_d19c_test_predictions + parquets,build_integrity_checks
+48,App C,Table C5 — Integrity checks (tab:integrity-checks),table,implemented,tables/table_c5_integrity_checks.csv,ev_d19c_test_predictions + parquets,build_integrity_checks
+49,App D,Table D1 — Ensemble selection (tab:ensemble-selection),table,implemented,tables/table_d1_selected_ensemble.csv,ev_d19a_selected_ensemble,build_appendix_d1_d2
+50,App D,Table D2 — Ensemble coefficients (tab:ridge-coefs-app),table,implemented,tables/table_d2_model_weights.csv,ev_d19b_model_weights,build_appendix_d1_d2
+51,App E,AI disclosure (text),text artifact,implemented,json/appendix_e_ai_disclosure.json,static author disclosure text,build_appendix_e_ai_disclosure
+52,App D,JSON — Ensemble experiment summary (json:ensemble-summary),scalar bundle,implemented,json/ensemble_experiment_summary.json,outputs_ev/ensemble/d19e_config_summary.json,build_ensemble_experiment_summary
+53,App D,Table D3 — Selection methods (tab:ensemble-selection-methods),table,implemented,tables/table_d3_ensemble_selection_methods.csv,outputs_ev/ensemble/d19e_selection_catalog.csv,build_table_d3_selection_methods
+54,App D,Table D4 — Ensemble methods (tab:ensemble-methods),table,implemented,tables/table_d4_ensemble_methods.csv,outputs_ev/ensemble/d19e_ensemble_catalog.csv,build_table_d4_ensemble_methods
+55,App D,Table D5 — Top-20 ensembles (tab:top-ensembles),table,implemented,tables/table_d5_top20_ensembles.csv,outputs_ev/ensemble/d19e_top20_ensembles.csv,build_table_d5_top_ensembles
+56,App D,Table D6 — Best per ensemble method (tab:best-per-method),table,implemented,tables/table_d6_ensemble_best_per_method.csv,outputs_ev/ensemble/d19e_best_per_method.csv,build_table_d6_best_per_method
+66,§5.2,Table 6b — Ablation no-recency+regularity (tab:ablation-nrr),table,implemented,tables/table_6b_ablation_no_recency_regularity.csv,ev_f1_ablation_d04c + ev_f1_ablation_d03c,build_table_ablation_no_recency_regularity
+67,§5.1,Table — Early-exit masking C-index (tab:early-exit-masking),table,implemented,tables/table_early_exit_masking.csv,ev_early_exit_masked_cindex,build_table_early_exit_masking

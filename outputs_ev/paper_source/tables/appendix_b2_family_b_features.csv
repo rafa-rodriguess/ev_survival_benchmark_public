@@ -1,0 +1,8 @@
+feature,role
+avg_temp_first_4_weeks,numeric
+fault_rate_first_4_weeks,numeric
+first_session_month,numeric
+is_user_stop_rate_first_4_weeks,numeric
+kwh_first_4_weeks,numeric
+location_group,categorical
+sessions_first_4_weeks,numeric

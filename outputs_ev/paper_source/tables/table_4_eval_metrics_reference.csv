@@ -1,0 +1,5 @@
+Metric,Role,Better when,What it measures
+C-index,Discrimination,Higher,Rank concordance between predicted risk and observed event order
+IBS,Global calibration,Lower,Accuracy of survival probability predictions across all horizons
+Brier@t,Point calibration,Lower,Squared error of predicted survival probability at fixed horizon t
+Calibration slope,Calibration linearity,Closer to 1.0,Proportionality between predicted and observed risk magnitude

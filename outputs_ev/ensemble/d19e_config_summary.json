@@ -1,0 +1,92 @@
+{
+  "stage": "D19E",
+  "generated_at": "2026-04-23 02:10:40 UTC",
+  "experiment_design": {
+    "n_pool_models": 20,
+    "n_selection_methods": 14,
+    "n_selection_tiers": 5,
+    "n_k_variants": 5,
+    "n_ensemble_methods": 6,
+    "n_configs_total": 324,
+    "n_configs_done": 324,
+    "n_configs_failed": 0,
+    "n_trained_ensemble_methods": 2,
+    "n_untrained_ensemble_methods": 4,
+    "train_val_test_split": "55% / 15% / 30%",
+    "n_train_users": 30917,
+    "n_val_users": 8433,
+    "n_test_users": 16749,
+    "meta_learner_fit_on": "val set only",
+    "evaluation_set": "test set (held-out, never seen during selection or fitting)"
+  },
+  "best_base_model": {
+    "model_id": "d04",
+    "label": "D04  \u2014 Cox PH Static",
+    "c_index": 0.5649
+  },
+  "best_ensemble": {
+    "config_id": "s08_kAL_e5",
+    "sel_id": "S08",
+    "sel_name": "Min-Avg Correlation",
+    "ens_id": "E5",
+    "ens_name": "ElasticNet-Cox",
+    "k_effective_field": 18,
+    "actual_k": 18,
+    "actual_members": [
+      "d04b",
+      "d08a",
+      "d04",
+      "d06a",
+      "d03c",
+      "d18",
+      "d17",
+      "d03a",
+      "d05",
+      "d02a",
+      "d03b",
+      "d13",
+      "d12",
+      "d11",
+      "d07a",
+      "d14",
+      "d09",
+      "d15"
+    ],
+    "c_index": 0.6215,
+    "delta_vs_best_base": 0.0566,
+    "leaderboard_rank": 1
+  },
+  "s12_pareto_front": {
+    "members": [
+      "d03c",
+      "d07a",
+      "d08a",
+      "d14"
+    ],
+    "size": 4,
+    "note": "Pareto-optimal set on {val c_index\u2191, val ibs\u2193}; selected on val set only"
+  },
+  "leaderboard_dominance": {
+    "n_ensembles_total": 324,
+    "n_ensembles_beating_best_base": 1,
+    "pct_ensembles_beating_best_base": 0.3,
+    "best_base_c_index": 0.5649
+  },
+  "cindex_distribution_all_ensembles": {
+    "mean": 0.4886,
+    "std": 0.0533,
+    "min": 0.2699,
+    "q25": 0.4566,
+    "median": 0.4991,
+    "q75": 0.5246,
+    "max": 0.6215
+  },
+  "best_cindex_per_ensemble_method": {
+    "E1": 0.5496,
+    "E2": 0.5495,
+    "E3": 0.5497,
+    "E4": 0.5615,
+    "E5": 0.6215,
+    "E6": 0.5494
+  }
+}

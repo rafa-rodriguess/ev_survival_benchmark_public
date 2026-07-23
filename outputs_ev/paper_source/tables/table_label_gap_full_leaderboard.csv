@@ -1,0 +1,31 @@
+,model,C_60d,C_90d,C_120d,rank_60d,rank_90d,rank_120d
+ev_d19_e3,D19  — Rank-Weighted Ensemble (E3),0.8595,0.8552,0.8398,3,1,2
+ev_d19_e2,D19  — C-index Weighted Ensemble (E2),0.8602,0.8532,0.8384,2,2,5
+ev_d19_e1,D19  — Simple Average Ensemble (E1),0.8604,0.8527,0.8385,1,3,3
+ev_d19_e4,D19  — Ridge-Cox Ensemble (E4),0.8595,0.8505,0.8367,3,4,7
+ev_d19_e6,D19  — Bayesian MA Ensemble (E6),0.8593,0.8493,0.8385,5,5,3
+ev_d19_e5,D19  — ElasticNet-Cox Ensemble (E5) ★,0.8566,0.8471,0.84,6,6,1
+ev_d04c,D04c — TV-Cox Andersen-Gill (Família A),0.7743,0.8349,0.837,8,7,6
+ev_d05,D05  — DeepSurv (Família B),0.8145,0.7752,0.7425,7,8,8
+ev_d18,D18  — Fine & Gray CS-Cox (Família B),0.7295,0.7312,0.7116,9,9,9
+ev_d03c,D03c — PCHazard (Família A),0.6818,0.6559,0.5915,14,10,18
+ev_d13,D13  — XGBoost AFT (Família B),0.6218,0.6528,0.6781,17,11,10
+ev_d09,D09  — Random Survival Forest (Família B),0.619,0.6522,0.6767,18,12,11
+ev_d10,D10  — GradBoost Cox (Família B),0.6231,0.6477,0.6704,16,13,12
+ev_d15,D15  — DeepHit (Família B),0.6257,0.6315,0.6577,15,14,13
+ev_d04,D04  — Cox PH Static (Família B),0.6047,0.6198,0.6266,19,15,14
+ev_d11,D11  — Weibull AFT (Família B),0.5985,0.6155,0.6223,20,16,15
+ev_d12,D12  — Royston-Parmár SPH (Família B),0.5981,0.6152,0.6221,21,17,16
+ev_d17,D17  — Cure Mixture (Família B),0.5968,0.6129,0.6186,22,18,17
+ev_d07a,D07A — GB Weekly Hazard (Família A),0.6853,0.607,0.5455,10,19,21
+ev_d07b,D07B — GB Weekly Hazard Sensibility (Família A),0.6839,0.6025,0.5379,12,20,22
+ev_d08a,D08A — CatBoost Weekly Hazard (Família A),0.6844,0.6019,0.5361,11,21,23
+ev_d08b,D08B — CatBoost Weekly Hazard Sensibility (Família A),0.6837,0.6006,0.5339,13,22,24
+ev_d03b,D03B — Neural DTH Sensibility (Família A),0.5726,0.5784,0.5832,24,23,19
+ev_d03a,D03A — Neural DTH (Família A),0.5741,0.578,0.5827,23,24,20
+ev_d02a,D02A — DTH Linear (Família A),0.5237,0.5226,0.5239,26,25,26
+ev_d02b,D02B — DTH Linear Sensibility (Família A),0.517,0.5135,0.5127,27,26,27
+ev_d04b,D04b — Stratified Cox PH (Família B),0.4991,0.499,0.5014,28,27,28
+ev_d06a,D06A — Piecewise Exponential (Família A),0.4861,0.4686,0.4621,29,28,29
+ev_d14,D14  — Neural MTLR (Família B),0.5662,0.4614,0.5294,25,29,25
+ev_d06b,D06B — Piecewise Exponential Sensibility (Família A),0.4727,0.4472,0.4324,30,30,30

@@ -1,0 +1,8 @@
+metric,value
+total_users,56099.0
+churners_delta1,43043.0
+reversible_users_ge1_gap_return,6880.0
+reversible_pct_of_all,12.3
+recurrent_users_ge2_gaps,1240.0
+recurrent_pct_of_all,2.2
+mean_gaps_among_reversible,1.22

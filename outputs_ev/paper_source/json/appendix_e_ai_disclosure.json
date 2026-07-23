@@ -1,0 +1,17 @@
+{
+  "title": "AI disclosure",
+  "text": "This paper was written with the assistance of large language model tools for text drafting, argument structuring, and section composition. All numerical values, analyses, and conclusions were verified directly from benchmark artifacts. Intellectual responsibility for study design, result interpretation, and reported data remains with the human authors.",
+  "scope": {
+    "assisted_tasks": [
+      "text drafting",
+      "argument structuring",
+      "section composition"
+    ],
+    "verified_by_authors": true,
+    "artifact_basis": [
+      "DuckDB outputs",
+      "result CSVs",
+      "benchmark metadata"
+    ]
+  }
+}

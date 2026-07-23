@@ -1,0 +1,6 @@
+tier,tier_name,leaderboard_rank,config_id,sel_id,sel_name,ens_id,ens_name,k_effective,c_index,delta_vs_best_base
+1,Single-metric baselines,9,s01_k07_e3,S01,Top-K by C-index,E3,Rank-Weighted Average,7,0.549675,-0.015256
+2,Multi-criteria aggregation,10,s05_k05_e3,S05,TOPSIS,E3,Rank-Weighted Average,5,0.549606,-0.015325
+3,Diversity-based,1,s08_kAL_e5,S08,Min-Avg Correlation,E5,ElasticNet-Cox,18,0.621492,0.056561
+4,Marginal contribution,7,s10_k07_e3,S10,Leave-One-Out Contribution,E3,Rank-Weighted Average,7,0.549675,-0.015256
+5,Calibration & Pareto,30,s11_k10_e5,S11,Top-K by Mean ACE (calibration),E5,ElasticNet-Cox,10,0.533721,-0.031209

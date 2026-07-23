@@ -1,0 +1,21 @@
+leaderboard_rank,config_id,sel_id,sel_tier,sel_name,k_effective,actual_k,actual_members,ens_id,ens_name,trained,c_index,delta_vs_best_base
+1,s08_kAL_e5,S08,3,Min-Avg Correlation,18,18,"d04b, d08a, d04, d06a, d03c, d18, d17, d03a, d05, d02a, d03b, d13, d12, d11, d07a, d14, d09, d15",E5,ElasticNet-Cox,True,0.621492,0.056561
+3,s08_k03_e4,S08,3,Min-Avg Correlation,3,3,"d04, d04b, d06a",E4,Ridge-Cox,True,0.561547,-0.003384
+4,s08_k03_e5,S08,3,Min-Avg Correlation,3,3,"d04, d04b, d06a",E5,ElasticNet-Cox,True,0.561487,-0.003444
+7,s10_k07_e3,S10,4,Leave-One-Out Contribution,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E3,Rank-Weighted Average,False,0.549675,-0.015256
+8,s09_k07_e3,S09,4,Leave-One-In Greedy Forward,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E3,Rank-Weighted Average,False,0.549675,-0.015256
+9,s01_k07_e3,S01,1,Top-K by C-index,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E3,Rank-Weighted Average,False,0.549675,-0.015256
+10,s05_k05_e3,S05,2,TOPSIS,5,5,"d07a, d03a, d08a, d03b, d13",E3,Rank-Weighted Average,False,0.549606,-0.015325
+11,s05_k05_e1,S05,2,TOPSIS,5,5,"d07a, d03a, d08a, d03b, d13",E1,Simple Average,False,0.549594,-0.015337
+12,s05_k05_e2,S05,2,TOPSIS,5,5,"d07a, d03a, d08a, d03b, d13",E2,C-index Weighted Average,False,0.549523,-0.015408
+13,s09_k07_e1,S09,4,Leave-One-In Greedy Forward,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E1,Simple Average,False,0.549516,-0.015415
+14,s10_k07_e1,S10,4,Leave-One-Out Contribution,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E1,Simple Average,False,0.549516,-0.015415
+15,s01_k07_e1,S01,1,Top-K by C-index,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E1,Simple Average,False,0.549516,-0.015415
+16,s05_k05_e4,S05,2,TOPSIS,5,5,"d07a, d03a, d08a, d03b, d13",E4,Ridge-Cox,True,0.549511,-0.015419
+17,s10_k07_e2,S10,4,Leave-One-Out Contribution,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E2,C-index Weighted Average,False,0.549503,-0.015428
+18,s09_k07_e2,S09,4,Leave-One-In Greedy Forward,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E2,C-index Weighted Average,False,0.549503,-0.015428
+19,s01_k07_e2,S01,1,Top-K by C-index,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E2,C-index Weighted Average,False,0.549503,-0.015428
+20,s05_k05_e6,S05,2,TOPSIS,5,5,"d07a, d03a, d08a, d03b, d13",E6,Bayesian Model Averaging,False,0.549385,-0.015546
+21,s09_k07_e4,S09,4,Leave-One-In Greedy Forward,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E4,Ridge-Cox,True,0.549359,-0.015572
+22,s10_k07_e4,S10,4,Leave-One-Out Contribution,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E4,Ridge-Cox,True,0.549359,-0.015572
+23,s01_k07_e4,S01,1,Top-K by C-index,7,7,"d08a, d07a, d03a, d03b, d02a, d06a, d13",E4,Ridge-Cox,True,0.549359,-0.015572

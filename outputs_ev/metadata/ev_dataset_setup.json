@@ -1,0 +1,46 @@
+{
+  "pipeline_stage": "A_foundation",
+  "run_id": "run-20260422-182423-625764",
+  "generated_at": "2026-04-22T18:24:28.539083+00:00",
+  "dataset": {
+    "figshare_doi": "10.6084/m9.figshare.28182251.v3",
+    "total_sessions": 441077,
+    "total_users_raw": 56115,
+    "total_charging_posts": 92,
+    "date_range_start": "2019-12-31",
+    "date_range_end": "2021-12-31",
+    "abnormal_session_rate": 0.1858,
+    "csv_encoding": "gbk",
+    "districts": [
+      "Nanhu",
+      "Tongxiang",
+      "Xiuzhou"
+    ]
+  },
+  "cohort": {
+    "cohort_start": "2020-01-01",
+    "cohort_end": "2021-12-31",
+    "users_in_cohort": 56099,
+    "sessions_in_cohort": 440019
+  },
+  "churn_event": {
+    "churn_gap_days": 90,
+    "n_churned": 43043,
+    "n_censored": 13056,
+    "churn_rate": 0.7673,
+    "median_event_time_weeks": 0.0
+  },
+  "location_groups": {
+    "Highway": 29161,
+    "Leisure": 7817,
+    "Urban_commercial": 7752,
+    "Industrial_business": 5873,
+    "Transit": 3512,
+    "Institutional": 1984
+  },
+  "benchmark_config": {
+    "seed": 42,
+    "test_size": 0.3,
+    "early_window_weeks": 4
+  }
+}

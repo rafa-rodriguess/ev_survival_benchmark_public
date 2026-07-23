@@ -1,0 +1,7 @@
+Check,Description,Result,Status
+Partition overlap,UserID in train ∩ test,0 users,PASS
+User count (train),n_train,"30,854",PASS
+User count (test),n_test,"16,830",PASS
+Null model,Random C (n=10),0.498 ± 0.005,PASS
+E5 ensemble C,ElasticNet-Cox E5 on test set,C = 0.8926,INFO
+Permutation test,200 shuffles of lp_e5,p=0.0000; 101σ,PASS

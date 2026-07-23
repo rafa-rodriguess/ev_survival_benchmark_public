@@ -1,0 +1,51 @@
+{
+  "stage": "D04",
+  "script": "ev_bench_D_04_cox_early_window.py",
+  "run_timestamp": "2026-04-22 18:47:20 UTC",
+  "seed": 42,
+  "model_family": "cox_ph_comparable_early_window",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "early_window_weeks": 4,
+  "categorical_features": [
+    "location_group"
+  ],
+  "numeric_features": [
+    "kwh_first_4_weeks",
+    "sessions_first_4_weeks",
+    "avg_temp_first_4_weeks",
+    "fault_rate_first_4_weeks",
+    "is_user_stop_rate_first_4_weeks",
+    "first_session_month"
+  ],
+  "all_features": [
+    "location_group",
+    "kwh_first_4_weeks",
+    "sessions_first_4_weeks",
+    "avg_temp_first_4_weeks",
+    "fault_rate_first_4_weeks",
+    "is_user_stop_rate_first_4_weeks",
+    "first_session_month"
+  ],
+  "n_features_encoded": 12,
+  "n_features_after_filter": 12,
+  "dropped_features": [],
+  "best_penalizer": 0.2,
+  "best_l1_ratio": 1.0,
+  "best_val_cindex": 0.7391448291686556,
+  "train_users": 30917,
+  "test_users": 16749,
+  "train_events": 29854,
+  "test_events": 5046,
+  "c_index": 0.5485205935427658,
+  "ibs": 0.14398018756521294,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ],
+  "model_path": "/Users/rafars/ev_survival_benchmark-2/outputs_ev/models/ev_d04_model.joblib",
+  "preprocessor_path": "/Users/rafars/ev_survival_benchmark-2/outputs_ev/models/ev_d04_preprocessor.joblib"
+}

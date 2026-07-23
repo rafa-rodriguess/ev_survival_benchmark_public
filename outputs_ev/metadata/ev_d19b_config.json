@@ -1,0 +1,19 @@
+{
+  "stage": "D19B",
+  "script": "ev_bench_D_19B_selection.py",
+  "run_timestamp": "2026-04-23 23:08:05 UTC",
+  "n_entries": 1500,
+  "n_configs_populated": 240,
+  "sel_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+  ]
+}

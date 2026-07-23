@@ -1,0 +1,8 @@
+Model,Library,Key parameter,Default value,Note
+Cox PH,lifelines,penalizer,0.0,No regularisation
+RSF,scikit-survival,n_estimators,100,Bootstrap forest
+GB-Cox,scikit-survival,n_estimators,100,Gradient boosting trees
+XGBoost AFT,xgboost,n_estimators,500,AFT default used in benchmark
+Weibull AFT,lifelines,penalizer,0.0,No regularisation
+Royston-Parmar,lifelines,n_baseline_knots,4,Spline knots
+DeepHit,pycox,num_durations,10,Discretisation points

@@ -74,7 +74,8 @@ PAPER_ELEMENTS: list[PaperElement] = [
     # ── §3.1 Dataset ────────────────────────────────────────────────────────
     PaperElement(3,  "§3.1", "Dataset paragraph scalars",                               "scalar bundle", "implemented", "json/003_dataset_scalars.json",                      "outputs_ev/eda/eda_summary.json + data csv",   "build_dataset_scalars"),
     PaperElement(4,  "§3.1", "Table 2 — Dataset summary (tab:dataset)",                 "table",         "implemented", "tables/table_2_dataset_summary.csv",                 "EDA summary + train/test csv",                "build_table_2_dataset_summary"),
-    PaperElement(5,  "§3.1", "Figure 1 — KM global + location (fig:km)",                "figure",        "implemented", "figures/figure_1_km_global_location.png",            "outputs_ev/eda/*.png",                        "build_figure_1_km"),
+    PaperElement(5,  "§3.1", "Figure 1A — KM global (fig:km)",                         "figure",        "implemented", "figures/figure_1a_km_global.png",                   "outputs_ev/eda/*.png",                        "build_figure_1_km"),
+    PaperElement(5,  "§3.1", "Figure 1B — KM by location (fig:km)",                     "figure",        "implemented", "figures/figure_1b_km_location_group.png",           "outputs_ev/eda/*.png",                        "build_figure_1_km"),
     # ── §3.2 Survival Framing ───────────────────────────────────────────────
     PaperElement(6,  "§3.2", "Survival framing scalars",                                "scalar bundle", "implemented", "json/006_survival_framing.json",                     "EDA summary",                                 "build_survival_framing_scalars"),
     # ── §3.4 Feature Blocks ─────────────────────────────────────────────────
@@ -528,21 +529,42 @@ def build_table_2_dataset_summary() -> None:
 
 # 005 — Figure 1
 def build_figure_1_km() -> None:
-    left = mpimg.imread(OUTPUTS_ROOT / "eda" / "km_global_cure_fraction.png")
+    left  = mpimg.imread(OUTPUTS_ROOT / "eda" / "km_global_cure_fraction.png")
     right = mpimg.imread(OUTPUTS_ROOT / "eda" / "km_by_location_group.png")
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.8))
-    axes[0].imshow(left)
-    axes[0].axis("off")
-    axes[0].set_title("Figure 1A — Global Kaplan-Meier / cure-fraction audit", fontsize=10)
-    axes[1].imshow(right)
-    axes[1].axis("off")
-    axes[1].set_title("Figure 1B — Kaplan-Meier by location group", fontsize=10)
-    fig.suptitle("Figure 1 — Kaplan-Meier evidence used in Section 3", fontsize=12)
+
+    # --- Figure 1A — Global KM / cure-fraction audit ---
+    fig_a, ax_a = plt.subplots(1, 1, figsize=(7, 5.8))
+    ax_a.imshow(left)
+    ax_a.axis("off")
+    ax_a.set_title("Figure 1A — Global Kaplan-Meier / cure-fraction audit", fontsize=12)
     plt.tight_layout()
-    out_path = FIGURES_DIR / "figure_1_km_global_location.png"
-    plt.savefig(out_path, dpi=150, bbox_inches="tight")
-    plt.close(fig)
-    print(f"  WROTE figure -> {out_path.relative_to(PROJECT_ROOT)}")
+    out_path_a = FIGURES_DIR / "figure_1a_km_global.png"
+    fig_a.savefig(out_path_a, dpi=300, bbox_inches="tight")
+    out_eps_a = FIGURES_DIR / "figure_1a_km_global.eps"
+    fig_a.savefig(out_eps_a, format="eps", dpi=300, bbox_inches="tight")
+    out_pdf_a = FIGURES_DIR / "figure_1a_km_global.pdf"
+    fig_a.savefig(out_pdf_a, format="pdf", dpi=300, bbox_inches="tight")
+    plt.close(fig_a)
+    print(f"  WROTE figure -> {out_path_a.relative_to(PROJECT_ROOT)}")
+    print(f"  WROTE figure -> {out_eps_a.relative_to(PROJECT_ROOT)}")
+    print(f"  WROTE figure -> {out_pdf_a.relative_to(PROJECT_ROOT)}")
+
+    # --- Figure 1B — KM by location group ---
+    fig_b, ax_b = plt.subplots(1, 1, figsize=(7, 5.8))
+    ax_b.imshow(right)
+    ax_b.axis("off")
+    ax_b.set_title("Figure 1B — Kaplan-Meier by location group", fontsize=12)
+    plt.tight_layout()
+    out_path_b = FIGURES_DIR / "figure_1b_km_location_group.png"
+    fig_b.savefig(out_path_b, dpi=300, bbox_inches="tight")
+    out_eps_b = FIGURES_DIR / "figure_1b_km_location_group.eps"
+    fig_b.savefig(out_eps_b, format="eps", dpi=300, bbox_inches="tight")
+    out_pdf_b = FIGURES_DIR / "figure_1b_km_location_group.pdf"
+    fig_b.savefig(out_pdf_b, format="pdf", dpi=300, bbox_inches="tight")
+    plt.close(fig_b)
+    print(f"  WROTE figure -> {out_path_b.relative_to(PROJECT_ROOT)}")
+    print(f"  WROTE figure -> {out_eps_b.relative_to(PROJECT_ROOT)}")
+    print(f"  WROTE figure -> {out_pdf_b.relative_to(PROJECT_ROOT)}")
 
 
 # 006 — Survival framing scalar bundle
@@ -765,17 +787,19 @@ def build_figure_c2_and_table_c4() -> None:
         _val_lp_wide = _pd.read_parquet(
             PROJECT_ROOT / "outputs_ev" / "ensemble" / "d19a_val_lp_wide.parquet"
         )
-        # Standardize each base model LP on val set, then average → proxy E5 val LP
         _available = [m for m in _E5_MODELS if m in _val_lp_wide.columns]
-        _val_lp_mat = _val_lp_wide[_available].values.copy()
-        _scaler = _SS()
-        _val_lp_std = _scaler.fit_transform(_val_lp_mat)
-        _val_e5_lp = _val_lp_std.mean(axis=1)
-
         _val_labels = con.execute(
-            f"SELECT UserID, event_time_weeks, delta FROM ev_enrollment_static_val"
+            "SELECT UserID, event_time_weeks, delta FROM ev_enrollment_static_val"
         ).fetchdf()
-        _val_merged = _val_lp_wide[["UserID"]].merge(_val_labels, on="UserID", how="inner")
+        # R1.7 fix: align UserID dtype before merging (parquet stores str, DuckDB int)
+        _val_lp_wide = _val_lp_wide.copy()
+        _val_lp_wide["UserID"] = _val_lp_wide["UserID"].astype(str)
+        _val_labels["UserID"] = _val_labels["UserID"].astype(str)
+        _val_merged = _val_lp_wide.merge(_val_labels, on="UserID", how="inner")
+        # Standardize each base model LP on val set, then average → proxy E5 val LP
+        _scaler = _SS()
+        _val_lp_std = _scaler.fit_transform(_val_merged[_available].to_numpy(dtype=float))
+        _val_e5_lp = _val_lp_std.mean(axis=1)
         _y_val = (
             (_val_merged["delta"] == 1) & (_val_merged["event_time_weeks"] <= horizon)
         ).astype(float).values
@@ -849,10 +873,11 @@ def build_figure_c2_and_table_c4() -> None:
     plt.tight_layout()
     out_fig = FIGURES_DIR / "figure_c2_decision_curves_w12.png"
     plt.savefig(out_fig, dpi=150, bbox_inches="tight")
+    plt.savefig(FIGURES_DIR / "figure_c2_decision_curves_w12.pdf", bbox_inches="tight")
     plt.close(fig)
     print(f"  WROTE figure -> {out_fig.relative_to(PROJECT_ROOT)}")
 
-    key_tau = [0.10, 0.20, 0.30, 0.40, 0.50]
+    key_tau = [0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70]
     rows = []
     for tau in key_tau:
         idx = int(np.argmin(np.abs(thresholds - tau)))
@@ -866,6 +891,58 @@ def build_figure_c2_and_table_c4() -> None:
             }
         )
     write_df(pd.DataFrame(rows), TABLES_DIR / "table_c4_net_benefit_w12.csv")
+
+    # ── R1.7 / R2.7: calibration reliability + net-benefit crossover ─────────
+    # Reliability diagram + ACE for the calibrated ensemble at W=12.
+    ens_risk = df["ens_risk"].to_numpy()
+    order = np.argsort(ens_risk)
+    n_bins = 10
+    edges = np.linspace(0, len(ens_risk), n_bins + 1).astype(int)
+    rel_rows = []
+    for bctr in range(n_bins):
+        sel = order[edges[bctr]:edges[bctr + 1]]
+        if len(sel) == 0:
+            continue
+        rel_rows.append({
+            "bin": bctr + 1,
+            "mean_pred_risk": round(float(ens_risk[sel].mean()), 4),
+            "observed_rate": round(float(y[sel].mean()), 4),
+            "n": int(len(sel)),
+        })
+    rel_df = pd.DataFrame(rel_rows)
+    rel_df["abs_err"] = (rel_df["mean_pred_risk"] - rel_df["observed_rate"]).abs()
+    ace_ens = float(rel_df["abs_err"].mean())
+    rel_df.attrs["ace"] = ace_ens
+    write_df(rel_df.drop(columns=["abs_err"]).assign(ACE=round(ace_ens, 4)),
+             TABLES_DIR / "table_c4b_ensemble_reliability_w12.csv")
+    print(f"  [DCA] Calibrated ensemble ACE@W12 = {ace_ens:.4f}")
+
+    # Net-benefit crossover: threshold range where the calibrated ensemble
+    # is at least as good as the binary baseline and beats treat-all.
+    ge_bin = thresholds[nb_ens >= nb_bin - 1e-9]
+    gt_all = thresholds[nb_ens > nb_all + 1e-9]
+    if len(ge_bin):
+        print(f"  [DCA] E4(cal) >= binary baseline for tau in "
+              f"[{ge_bin.min():.2f}, {ge_bin.max():.2f}]")
+    if len(gt_all):
+        print(f"  [DCA] E4(cal) > treat-all for tau in "
+              f"[{gt_all.min():.2f}, {gt_all.max():.2f}]")
+    # Reliability figure
+    fig2, ax2 = plt.subplots(figsize=(5, 5))
+    ax2.plot([0, 1], [0, 1], "k:", lw=1.2, label="Perfect calibration")
+    ax2.plot(rel_df["mean_pred_risk"], rel_df["observed_rate"], "o-",
+             color="#1f77b4", lw=1.8, label=f"E4 (ACE = {ace_ens:.3f})")
+    ax2.set_xlabel("Mean predicted churn risk (W=12)")
+    ax2.set_ylabel("Observed churn rate")
+    ax2.set_title("Figure C2b — Calibrated Ensemble Reliability (W=12)", fontsize=10)
+    ax2.legend(fontsize=9, loc="upper left")
+    ax2.grid(True, alpha=0.3)
+    plt.tight_layout()
+    out_fig2 = FIGURES_DIR / "figure_c2b_ensemble_reliability_w12.png"
+    plt.savefig(out_fig2, dpi=150, bbox_inches="tight")
+    plt.savefig(FIGURES_DIR / "figure_c2b_ensemble_reliability_w12.pdf", bbox_inches="tight")
+    plt.close(fig2)
+    print(f"  WROTE figure -> {out_fig2.relative_to(PROJECT_ROOT)}")
 
 
 # 015 + 016 + 017 — ablations
@@ -1293,9 +1370,12 @@ def build_figure_c1_and_table_c3() -> None:
         y=1.01,
     )
     out_fig = FIGURES_DIR / "figure_c1_calibration_reliability.png"
-    plt.savefig(out_fig, dpi=150, bbox_inches="tight")
+    plt.savefig(out_fig, dpi=300, bbox_inches="tight")
+    out_eps = FIGURES_DIR / "figure_c1_calibration_reliability.eps"
+    plt.savefig(out_eps, format="eps", dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"  WROTE figure -> {out_fig.relative_to(PROJECT_ROOT)}")
+    print(f"  WROTE figure -> {out_eps.relative_to(PROJECT_ROOT)}")
 
 
 # 027 + 028 — Appendix D (E5 champion + re-fit weights)

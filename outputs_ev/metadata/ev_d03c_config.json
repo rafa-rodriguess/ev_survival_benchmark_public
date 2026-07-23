@@ -1,0 +1,33 @@
+{
+  "stage": "D03c",
+  "script": "ev_bench_D_03c_pc_hazard.py",
+  "run_timestamp": "2026-07-23 13:20:48 UTC",
+  "seed": 42,
+  "model_family": "pchazard_neural",
+  "data_source": "ev_panel_weekly (last-week features)",
+  "num_durations": 50,
+  "best_hidden_layers": "[128, 128, 64]",
+  "best_dropout": 0.2,
+  "best_lr": 0.001,
+  "best_val_ci": 0.6455865782545708,
+  "n_features": 28,
+  "n_features_encoded": 33,
+  "train_users": 6358,
+  "test_users": 9041,
+  "c_index": 0.6215434422335784,
+  "ibs": 0.04901117383059569,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ],
+  "ibs_sksurv_verification": 0.04901117383059569,
+  "ibs_pycox_evalsurv": 0.2612204894378555,
+  "ibs_grid_sensitivity": {
+    "coarse_20": 0.04979828465616634,
+    "medium_current": 0.04901117383059569,
+    "fine_100": 0.04998269752316756
+  }
+}

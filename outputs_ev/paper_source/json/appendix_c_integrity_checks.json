@@ -1,0 +1,16 @@
+{
+  "ensemble_c_e5": 0.8926,
+  "partition_overlap": 0,
+  "n_train": 30854,
+  "n_test": 16830,
+  "null_c_mean": 0.4979,
+  "null_c_std": 0.0046,
+  "event_rate": 0.7673,
+  "n_events": 12913,
+  "perm_n": 200,
+  "perm_mean": 0.4999,
+  "perm_std": 0.0039,
+  "perm_max": 0.5123,
+  "perm_p": 0.0,
+  "perm_sigma": 101.3
+}

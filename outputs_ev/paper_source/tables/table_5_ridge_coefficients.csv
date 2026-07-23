@@ -1,0 +1,4 @@
+base_model,ridge_coefficient,ci_low,ci_high,n_boot
+TV-Cox (D04c),0.001,0.001,0.001,500
+GB-WH (D07a),0.001,0.001,0.001,500
+XGBoost AFT (D13),0.0008,0.0007,0.0008,500

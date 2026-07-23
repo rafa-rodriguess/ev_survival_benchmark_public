@@ -1,0 +1,9 @@
+Model,Hyperparameter,Selected value,Search space,Criterion
+TV-Cox,penalizer,0.001,"{0.001, 0.01, 0.1, 1.0}",Validation C-index
+PCHazard,hidden layers,"[256, 128, 64]","{[128, 64], [128, 128, 64], [256, 128], [128, 128], [64, 32], [256, 128, 64], [64, 64]} (12 candidates)",Validation C-index
+PCHazard,dropout,0.3,"{0.1, 0.2, 0.3}",Validation C-index
+DeepSurv,hidden dims,"[128, 64]",grid from D05 tuning,Validation loss
+DeepSurv,dropout,0.1,grid from D05 tuning,Validation loss
+DeepSurv,best epoch,94,trained epochs,Validation loss
+Ridge-Cox Ensemble (E4),penalizer,0.001,"{0.001, 0.01, 0.1, 1.0}",Validation C-index
+Ridge-Cox Ensemble (E4),n_members,3,LOO ensemble selection,Validation C-index

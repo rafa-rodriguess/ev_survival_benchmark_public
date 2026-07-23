@@ -1,0 +1,19 @@
+{
+  "stage": "D19D",
+  "script": "ev_bench_D_19D_leaderboard.py",
+  "run_timestamp": "2026-04-23 23:10:13 UTC",
+  "n_base_models": 20,
+  "n_ensemble_configs": 240,
+  "best_base_model": {
+    "model_id": "d13",
+    "c_index": 0.8502286508705492
+  },
+  "best_ensemble": {
+    "config_id": "s04_k03_e4",
+    "sel_id": "S04",
+    "k_effective": 3,
+    "ens_id": "E4",
+    "c_index": 0.8926397991634938,
+    "delta_vs_best_base": 0.04241114829294457
+  }
+}

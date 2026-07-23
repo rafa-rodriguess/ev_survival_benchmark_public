@@ -1,0 +1,36 @@
+{
+  "stage": "D12",
+  "script": "ev_bench_D_12_royston_parmar.py",
+  "run_timestamp": "2026-04-23 00:45:25 UTC",
+  "seed": 42,
+  "model_family": "royston_parmar_crc_spline",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "categorical_features": [
+    "location_group"
+  ],
+  "numeric_features": [
+    "kwh_first_4_weeks",
+    "sessions_first_4_weeks",
+    "avg_temp_first_4_weeks",
+    "fault_rate_first_4_weeks",
+    "is_user_stop_rate_first_4_weeks",
+    "first_session_month"
+  ],
+  "n_features_encoded": 12,
+  "n_features_out": 12,
+  "best_n_baseline_knots": 2,
+  "best_penalizer": 0.001,
+  "best_val_cindex": 0.7001651256983527,
+  "train_users": 30917,
+  "test_users": 16749,
+  "c_index": 0.4360686599230918,
+  "ibs": 0.18689132104074385,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

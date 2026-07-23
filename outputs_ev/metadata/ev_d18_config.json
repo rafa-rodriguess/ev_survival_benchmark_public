@@ -1,0 +1,29 @@
+{
+  "stage": "D18",
+  "script": "ev_bench_D_18_fine_gray.py",
+  "run_timestamp": "2026-04-24 02:47:37 UTC",
+  "seed": 42,
+  "model_family": "cause_specific_cox_fine_gray",
+  "description": "Cause-specific Cox approximation to Fine & Gray. Cause1=volitional(delta_cr=1), Cause2=structural(delta_cr=2).",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "event_cr_col": "delta_cr",
+  "best_penalizer": 0.001,
+  "best_l1_ratio": 0.0,
+  "best_val_ci_cause1": 0.7857478631693576,
+  "n_features_encoded": 12,
+  "n_features_out": 12,
+  "train_users": 30854,
+  "test_users": 16830,
+  "c_index": 0.7311570779867314,
+  "c_index_cause1": 0.5413687652848839,
+  "c_index_overall": 0.6091021710242296,
+  "ibs": 0.13938840502630526,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

@@ -1,0 +1,28 @@
+# OS / editor / env
+.DS_Store
+*.swp
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Heavy / regenerable artefacts (obtain via the external reproducibility bundle)
+*.duckdb
+*.duckdb.wal
+outputs_ev/models/
+outputs_ev/data/
+raw_data/
+reproc_runs/
+
+# Vector duplicates
+*.eps
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.spl
+*.synctex.gz

@@ -1,0 +1,34 @@
+group,feature,role
+Dynamic / derived,avg_kwh_session,time_varying
+Dynamic / derived,avg_session_duration_min,time_varying
+Dynamic / derived,avg_temp_week,time_varying
+Dynamic / derived,cumulative_sessions,time_varying
+Dynamic / derived,delta_fault_rate,time_varying
+Dynamic / derived,delta_n_sessions,time_varying
+Dynamic / derived,delta_recency,time_varying
+Dynamic / derived,delta_total_kwh,time_varying
+Dynamic / derived,fault_rate_first_4_weeks,time_varying
+Dynamic / derived,fault_rate_week,time_varying
+Dynamic / derived,has_fault_week,time_varying
+Dynamic / derived,is_user_stop_rate,time_varying
+Dynamic / derived,is_user_stop_rate_first_4_weeks,time_varying
+Dynamic / derived,kwh_first_4_weeks,time_varying
+Dynamic / derived,lag1_avg_kwh_session,time_varying
+Dynamic / derived,lag1_fault_rate,time_varying
+Dynamic / derived,lag1_n_sessions,time_varying
+Dynamic / derived,lag1_recency,time_varying
+Dynamic / derived,lag1_total_kwh,time_varying
+Dynamic / derived,lag1_user_stop_rate,time_varying
+Static,location_group,categorical
+Dynamic / derived,log_kwh,time_varying
+Dynamic / derived,n_sessions_week,time_varying
+Dynamic / derived,recency,time_varying
+Dynamic / derived,roll4w_mean_fault_rate,time_varying
+Dynamic / derived,roll4w_mean_kwh,time_varying
+Dynamic / derived,roll4w_mean_n_sessions,time_varying
+Dynamic / derived,roll4w_std_n_sessions,time_varying
+Dynamic / derived,sessions_first_4_weeks,time_varying
+Dynamic / derived,streak,time_varying
+Dynamic / derived,total_kwh_week,time_varying
+Dynamic / derived,tou_peak_fraction,time_varying
+Dynamic / derived,tou_super_peak_fraction,time_varying

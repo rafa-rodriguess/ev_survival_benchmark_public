@@ -1,0 +1,11 @@
+rank,feature_gbmcol,mean_abs_shap_gbm,group_gbm,feature_cbmcol,mean_abs_shap_cbm,group_cbm
+1,num__n_sessions_week,1.084823872889481,snapshot,week,0.7322825812867509,snapshot
+2,num__week,0.9380219169967536,snapshot,n_sessions_week,0.3979294067787711,snapshot
+3,num__delta_recency,0.2786892227498161,delta,sessions_first_4_weeks,0.3862612875156723,anchor
+4,num__sessions_first_4_weeks,0.2574247260330088,anchor,delta_recency,0.2734187323877847,delta
+5,num__kwh_first_4_weeks,0.2458019690790285,anchor,kwh_first_4_weeks,0.2524415595868951,anchor
+6,num__recency,0.2299018844733936,snapshot,log_kwh,0.2395751780745535,snapshot
+7,cat__location_group_Highway,0.1313185409257251,categorical,location_group,0.235591688964358,categorical
+8,num__total_kwh_week,0.0918527280428087,snapshot,recency,0.2047196405343583,snapshot
+9,num__roll4w_mean_n_sessions,0.0477442282872987,rolling-4w,total_kwh_week,0.1916166671488963,snapshot
+10,num__roll4w_std_n_sessions,0.0383361695823061,rolling-4w,streak,0.1682741416832193,snapshot

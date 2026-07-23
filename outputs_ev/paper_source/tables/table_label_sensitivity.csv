@@ -1,0 +1,25 @@
+gap_days,model_id,model_label,n_users,n_events,event_rate,c_index,method_note
+60,D04c,TV-Cox (AG),16830,13642,0.8106,0.5538,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D04,Cox PH,16830,13642,0.8106,0.544,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D05,DeepSurv,16830,13642,0.8106,0.5195,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D09,RSF,16830,13642,0.8106,0.5082,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D10,GB-Cox,16830,13642,0.8106,0.5345,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D11,Weibull AFT,16830,13642,0.8106,0.5422,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D15,DeepHit,16830,13642,0.8106,0.4295,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+60,D19E5,ElasticNet-Cox Ens. (E5),16830,13642,0.8106,0.5362,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D04c,TV-Cox (AG),16830,12254,0.7281,0.6505,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D04,Cox PH,16830,12254,0.7281,0.5764,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D05,DeepSurv,16830,12254,0.7281,0.5728,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D09,RSF,16830,12254,0.7281,0.5714,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D10,GB-Cox,16830,12254,0.7281,0.593,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D11,Weibull AFT,16830,12254,0.7281,0.571,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D15,DeepHit,16830,12254,0.7281,0.4071,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+90,D19E5,ElasticNet-Cox Ens. (E5),16830,12254,0.7281,0.6241,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D04c,TV-Cox (AG),16830,10959,0.6512,0.6159,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D04,Cox PH,16830,10959,0.6512,0.5739,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D05,DeepSurv,16830,10959,0.6512,0.5431,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D09,RSF,16830,10959,0.6512,0.5542,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D10,GB-Cox,16830,10959,0.6512,0.5636,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D11,Weibull AFT,16830,10959,0.6512,0.5628,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D15,DeepHit,16830,10959,0.6512,0.3919,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded
+120,D19E5,ElasticNet-Cox Ens. (E5),16830,10959,0.6512,0.5831,Harrell concordance_index_censored; backbone re-derived labels; duration=0 excluded

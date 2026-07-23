@@ -1,0 +1,7 @@
+Ens. ID,Ensemble method,Rank,Config ID,Sel. ID,Selection method,k,C-index,Δ vs best base
+E5,ElasticNet-Cox,1,s08_kAL_e5,S08,Min-Avg Correlation,18,0.6215,+0.0566
+E4,Ridge-Cox,3,s08_k03_e4,S08,Min-Avg Correlation,3,0.5615,-0.0034
+E3,Rank-Weighted Average,7,s10_k07_e3,S10,Leave-One-Out Contribution,7,0.5497,-0.0153
+E1,Simple Average,11,s05_k05_e1,S05,TOPSIS,5,0.5496,-0.0153
+E2,C-index Weighted Average,12,s05_k05_e2,S05,TOPSIS,5,0.5495,-0.0154
+E6,Bayesian Model Averaging,20,s05_k05_e6,S05,TOPSIS,5,0.5494,-0.0155

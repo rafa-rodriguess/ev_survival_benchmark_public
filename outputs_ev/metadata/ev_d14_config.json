@@ -1,0 +1,27 @@
+{
+  "stage": "D14",
+  "script": "ev_bench_D_14_mtlr.py",
+  "run_timestamp": "2026-04-23 02:00:16 UTC",
+  "seed": 42,
+  "model_family": "mtlr_neural",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "num_durations": 30,
+  "best_hidden_layers": "[256, 128, 64]",
+  "best_dropout": 0.3,
+  "best_lr": 0.0005,
+  "best_val_ci": 0.4658404810060013,
+  "n_features_encoded": 12,
+  "n_features_out": 12,
+  "train_users": 30917,
+  "test_users": 16749,
+  "c_index": 0.4467027715242544,
+  "ibs": NaN,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

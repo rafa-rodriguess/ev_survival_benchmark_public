@@ -1,0 +1,2 @@
+rank,config_id,sel_id,sel_name,ens_id,ens_name,k_effective,members,c_index,delta_vs_best_base
+1,s11_k05_e3,S11,Top-K by Mean ACE (calibration),E3,Rank-Weighted Average,5,"d14, d09, d13, d03c, d11",0.8552,0.005

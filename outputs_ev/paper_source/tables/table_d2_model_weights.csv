@@ -1,0 +1,4 @@
+base_model,elasticnet_coefficient
+GB-WH (D07a),1.5684
+TV-Cox (D04c),0.4138
+XGBoost AFT (D13),-0.0407

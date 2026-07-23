@@ -1,0 +1,31 @@
+model_id,c_index_c1,c_index_c2,delta_c2_minus_c1,label,rank_c1,rank_c2,rank_stable_c1c2,note
+ev_d19_e3,0.855227091017791,0.549674945981879,-0.305552145035912,D19  — Rank-Weighted Ensemble (E3),1,8,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d19_e2,0.8532186145424655,0.5495227292365443,-0.3036958853059212,D19  — C-index Weighted Ensemble (E2),2,10,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d19_e1,0.8527499179976938,0.5495940864871249,-0.3031558315105689,D19  — Simple Average Ensemble (E1),3,9,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d19_e4,0.8505004145507199,0.5615471452036288,-0.2889532693470911,D19  — Ridge-Cox Ensemble (E4),4,7,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d19_e6,0.8492621800344454,0.549385069995043,-0.29987711003940243,D19  — Bayesian MA Ensemble (E6),5,11,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d19_e5,0.8471112042360804,0.6214916662359421,-0.22561953800013834,D19  — ElasticNet-Cox Ensemble (E5) ★,6,3,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d04c,0.8348827739594609,0.9560282759298656,0.12114550197040475,D04c — TV-Cox Andersen-Gill (Família A),7,1,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d05,0.7751607980927572,0.6081815318766346,-0.16697926621612258,D05  — DeepSurv (Família B),8,4,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d18,0.7311570779867314,0.4858184898037907,-0.24533858818294063,D18  — Fine & Gray CS-Cox (Família B),9,19,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d03c,0.6559420286551371,0.6215434422335784,-0.034398586421558686,D03c — PCHazard (Família A),10,2,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d13,0.6528185111410747,0.5338057072797215,-0.11901280386135316,D13  — XGBoost AFT (Família B),11,14,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d09,0.6522040957198861,0.5222787629393256,-0.1299253327805605,D09  — Random Survival Forest (Família B),12,16,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d10,0.6477196220489432,0.5335940486625349,-0.11412557338640827,D10  — GradBoost Cox (Família B),13,15,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d15,0.631528763115994,0.5352794240218341,-0.09624933909415989,D15  — DeepHit (Família B),14,13,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d04,0.6197804241601854,0.5485205935427658,-0.07125983061741958,D04  — Cox PH Static (Família B),15,12,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d11,0.6154688400315861,0.43727787648240807,-0.17819096354917802,D11  — Weibull AFT (Família B),16,22,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d12,0.6151770570892792,0.4360686599230918,-0.17910839716618737,D12  — Royston-Parmár SPH (Família B),17,23,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d17,0.6128972543764147,0.428217952131625,-0.18467930224478973,D17  — Cure Mixture (Família B),18,24,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d07a,0.6070228129780838,0.32001404020777285,-0.28700877277031095,D07A — GB Weekly Hazard (Família A),19,27,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d07b,0.6025091929467111,0.31077732640635153,-0.2917318665403596,D07B — GB Weekly Hazard Sensibility (Família A),20,28,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d08a,0.601856723848123,0.3099374079624492,-0.2919193158856739,D08A — CatBoost Weekly Hazard (Família A),21,29,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d08b,0.600556859576153,0.30864575774537156,-0.29191110183078145,D08B — CatBoost Weekly Hazard Sensibility (Família A),22,30,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d03b,0.5784287977057706,0.5666113099364032,-0.011817487769367419,D03B — Neural DTH Sensibility (Família A),23,5,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d03a,0.577986952231494,0.5644418899630812,-0.013545062268412789,D03A — Neural DTH (Família A),24,6,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d02a,0.5225735456037895,0.5093032452557502,-0.013270300348039332,D02A — DTH Linear (Família A),25,17,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d02b,0.5134571668654829,0.49364422264886554,-0.01981294421661739,D02B — DTH Linear Sensibility (Família A),26,18,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d04b,0.49895279555465966,0.44116468309361134,-0.05778811246104831,D04b — Stratified Cox PH (Família B),27,21,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d06a,0.46855214328836964,0.3970819803159109,-0.07147016297245873,D06A — Piecewise Exponential (Família A),28,25,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d14,0.4614468090989894,0.4467027715242544,-0.01474403757473497,D14  — Neural MTLR (Família B),29,20,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation
+ev_d06b,0.4471528425018003,0.3567492384216598,-0.09040360408014053,D06B — Piecewise Exponential Sensibility (Família A),30,26,0,point-estimate only (ev_d20); risk scores differ from bootstrap evaluation

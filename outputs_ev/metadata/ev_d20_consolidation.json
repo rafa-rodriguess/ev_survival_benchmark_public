@@ -1,0 +1,10 @@
+{
+  "stage": "D20",
+  "script": "ev_bench_D_20_consolidation.py",
+  "run_timestamp": "2026-07-23 13:23:19 UTC",
+  "n_models_collected": 30,
+  "best_c_index_model": "ev_d19_e3",
+  "best_c_index_value": 0.855227091017791,
+  "best_ibs_model": "ev_d19_e6",
+  "best_ibs_value": 0.07542193174237388
+}

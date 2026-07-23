@@ -1,0 +1,20 @@
+{
+  "n_models_c1": 24,
+  "n_models_c2": 24,
+  "n_models_c3": null,
+  "delta_c2_c1_mean": -0.1189,
+  "delta_c2_c1_max_abs": 0.2919,
+  "delta_c3_c1_mean": null,
+  "delta_c3_c1_max_abs": null,
+  "n_rank_stable_c1c2": 1,
+  "n_rank_stable_c1c3": null,
+  "n_rank_stable_all": null,
+  "n_models_c3_better_c1": 0,
+  "n_models_c3_worse_c1": 0,
+  "split_designs": {
+    "C1": "user-stratified random (i.i.d. validity)",
+    "C2": "chronological out-of-time (temporal validity)",
+    "C3": "landmark-conditioned t*=4w (conditional / post-onboarding validity)"
+  },
+  "landmark_interpretation": "A positive delta_c3_minus_c1 indicates models are MORE discriminative when early-churners (onboarding dropouts) are excluded, suggesting post-onboarding churn is more learnable. A negative delta signals early-churners carry strong predictive signal that is lost by conditioning."
+}

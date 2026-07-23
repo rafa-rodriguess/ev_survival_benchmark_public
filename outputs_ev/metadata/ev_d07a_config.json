@@ -1,0 +1,19 @@
+{
+  "stage": "D07A",
+  "model_id": "ev_d07a",
+  "model_type": "HistGradientBoostingClassifier",
+  "best_params": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "min_samples_leaf": 160,
+    "l2_regularization": 10.0
+  },
+  "best_val_log_loss": 0.1865187016322236,
+  "c_index": 0.32001404020777285,
+  "ibs": 0.3171934495862641,
+  "search_rows": 80000,
+  "final_rows": 120000,
+  "n_features": 29,
+  "sample_weighted": false
+}

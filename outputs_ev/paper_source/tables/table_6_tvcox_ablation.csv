@@ -1,0 +1,7 @@
+variant,features_dropped,delta_c
+full_v2,0,0.0
+no_trajectory,14,-0.0154764526671382
+no_recency_time,17,-0.0007399008770705
+no_recency_only,3,0.0576872408120291
+no_recency_regularity,5,0.062610748522197
+static_only,29,-0.1970367309834653

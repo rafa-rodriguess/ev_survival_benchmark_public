@@ -1,0 +1,45 @@
+{
+  "stage": "D19",
+  "script": "ev_bench_D_19_ensemble_contract.py",
+  "generated_at": "2026-04-23 02:06:52 UTC",
+  "n_pool_models": 19,
+  "n_available_models": 18,
+  "n_selection_methods": 14,
+  "k_variants": [
+    "3",
+    "5",
+    "7",
+    "10",
+    "ALL"
+  ],
+  "n_ensemble_methods": 6,
+  "n_total_configs": 324,
+  "model_ids": [
+    "d02a",
+    "d03a",
+    "d03b",
+    "d03c",
+    "d04",
+    "d04b",
+    "d05",
+    "d06a",
+    "d07a",
+    "d08a",
+    "d09",
+    "d10",
+    "d11",
+    "d12",
+    "d13",
+    "d14",
+    "d15",
+    "d17",
+    "d18"
+  ],
+  "excluded_models": [
+    "d02b",
+    "d06b",
+    "d07b",
+    "d08b"
+  ],
+  "exclusion_reason": "Redundant sensibility variants of their parent models"
+}

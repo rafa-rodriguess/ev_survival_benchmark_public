@@ -1,0 +1,8 @@
+{
+  "stage": "D19C",
+  "script": "ev_bench_D_19C_train_eval.py",
+  "run_timestamp": "2026-04-23 23:09:45 UTC",
+  "n_configs_done": 240,
+  "n_configs_fail": 84,
+  "best_c_index": 0.8926397991634938
+}

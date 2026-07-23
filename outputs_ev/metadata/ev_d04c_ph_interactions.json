@@ -1,0 +1,70 @@
+{
+  "stage": "D04c-PH",
+  "run_timestamp": "2026-04-24 14:16:46 UTC",
+  "model_loaded": "/Users/rafars/ev_survival_benchmark-2/outputs_ev/models/ev_d04c_model.joblib",
+  "sample_n_users": 4000,
+  "sample_n_rows": 31921,
+  "n_top_features_tested": 5,
+  "top_features_by_abs_coef": [
+    "num__sessions_first_4_weeks",
+    "num__cumulative_sessions",
+    "num__total_kwh_week",
+    "num__log_kwh",
+    "num__roll4w_mean_kwh"
+  ],
+  "interaction_penalizer": 0.001,
+  "results": [
+    {
+      "feature": "num__sessions_first_4_weeks",
+      "interaction_col": "num__sessions_first_4_weeks__x__week",
+      "interaction_coef": 0.026505,
+      "p_wald": 0.0,
+      "significant_p05": true,
+      "note": "Wald test from CoxTimeVaryingFitter.summary"
+    },
+    {
+      "feature": "num__cumulative_sessions",
+      "interaction_col": "num__cumulative_sessions__x__week",
+      "interaction_coef": 0.005916,
+      "p_wald": 0.5194,
+      "significant_p05": false,
+      "note": "Wald test from CoxTimeVaryingFitter.summary"
+    },
+    {
+      "feature": "num__total_kwh_week",
+      "interaction_col": "num__total_kwh_week__x__week",
+      "interaction_coef": 0.004303,
+      "p_wald": 0.6569,
+      "significant_p05": false,
+      "note": "Wald test from CoxTimeVaryingFitter.summary"
+    },
+    {
+      "feature": "num__log_kwh",
+      "interaction_col": "num__log_kwh__x__week",
+      "interaction_coef": 0.007752,
+      "p_wald": 0.0938,
+      "significant_p05": false,
+      "note": "Wald test from CoxTimeVaryingFitter.summary"
+    },
+    {
+      "feature": "num__roll4w_mean_kwh",
+      "interaction_col": "num__roll4w_mean_kwh__x__week",
+      "interaction_coef": 0.006972,
+      "p_wald": 0.4718,
+      "significant_p05": false,
+      "note": "Wald test from CoxTimeVaryingFitter.summary"
+    }
+  ],
+  "any_significant_p05": true,
+  "significant_features": [
+    "num__sessions_first_4_weeks"
+  ],
+  "nonsignificant_features": [
+    "num__cumulative_sessions",
+    "num__total_kwh_week",
+    "num__log_kwh",
+    "num__roll4w_mean_kwh"
+  ],
+  "conclusion": "Tested 5 features (covariate × week Wald). Significant (p<0.05): ['num__sessions_first_4_weeks']. Non-significant: ['num__cumulative_sessions', 'num__total_kwh_week', 'num__log_kwh', 'num__roll4w_mean_kwh'].",
+  "interpretation": "Evidence of time-varying effects for: ['num__sessions_first_4_weeks']. Consider including explicit time-interaction terms or a more flexible model."
+}

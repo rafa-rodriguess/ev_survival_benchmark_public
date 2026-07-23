@@ -1,0 +1,5 @@
+variant,features_dropped,delta_c
+full,0,0.0
+no_temp,1,-0.0195495750541387
+no_month,1,-0.0731839928021373
+no_temp_no_month,2,-0.1368887810230324

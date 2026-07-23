@@ -1,0 +1,21 @@
+{
+  "title": "Ensemble stability",
+  "text": "The champion ensemble E4 (Ridge-Cox, l1_ratio=1e-4, selection S04 k=3) achieves C=0.8926 on the held-out test set, surpassing the best individual model (XGBoost AFT, C=0.8502) by +0.0424 pp. The Ridge-Cox meta-learner selects 3 base models (d04c, d07a, d13) from 324 evaluated configurations across 14 selection methods and 6 ensemble strategies.",
+  "support": {
+    "champion_config_id": "s04_k03_e4",
+    "champion_sel_id": "S04",
+    "champion_ens_id": "E4",
+    "champion_c_index": 0.8926,
+    "best_base_model": "XGBoost AFT (D13)",
+    "best_base_c_index": 0.8502,
+    "delta_vs_best_base": 0.0424,
+    "n_configs_evaluated": 324,
+    "n_selection_methods": 14,
+    "n_ensemble_methods": 6,
+    "e4_members": [
+      "d04c",
+      "d07a",
+      "d13"
+    ]
+  }
+}

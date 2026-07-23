@@ -1,0 +1,13 @@
+{
+  "stage": "D19A",
+  "script": "ev_bench_D_19A_val_pool.py",
+  "run_timestamp": "2026-04-23 23:02:40 UTC",
+  "n_models": 20,
+  "n_corr_pairs": 380,
+  "metrics": [
+    "c_index",
+    "ibs_proxy",
+    "td_auc_mean",
+    "ace_mean"
+  ]
+}

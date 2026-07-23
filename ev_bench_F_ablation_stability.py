@@ -104,7 +104,23 @@ TEMPORAL_FEATURES_D04C = [
     "fault_rate_first_4_weeks", "is_user_stop_rate_first_4_weeks",
 ]
 # D03c adds "week" at position 0 (it's a feature in PCHazard, not the time axis)
-TEMPORAL_FEATURES_D03C = ["week"] + TEMPORAL_FEATURES_D04C
+# R2.6 leakage fix: under the corrected, leakage-guarded PC-Hazard specification
+# (see ev_bench_D_03c_pc_hazard.py) the terminal-state / duration-proxy features
+# are excluded because, when the panel is collapsed to a single row per user,
+# `week` equals the duration and recency/streak/cumulative_* (and their lag/delta
+# variants) encode how long the user survived. The ablation must use the SAME
+# leakage-guarded contract so Table~\ref{tab:ablation-pchazard} is consistent
+# with the reported PC-Hazard model.
+LEAKY_TERMINAL_FEATURES_D03C = [
+    "week", "recency", "streak", "cumulative_sessions",
+    "lag1_recency", "delta_recency",
+]
+# Landmark week for the D03c enrollment-window snapshot (features taken as of
+# week LANDMARK_WEEK_D03C; only users still at risk at the landmark are kept).
+LANDMARK_WEEK_D03C = 4
+TEMPORAL_FEATURES_D03C = [
+    f for f in (["week"] + TEMPORAL_FEATURES_D04C) if f not in LEAKY_TERMINAL_FEATURES_D03C
+]
 
 ALL_FEATURES_D04C = CATEGORICAL_FEATURES + TEMPORAL_FEATURES_D04C
 ALL_FEATURES_D03C = CATEGORICAL_FEATURES + TEMPORAL_FEATURES_D03C
@@ -146,6 +162,17 @@ VARIANTS_DYNAMIC = {
     "no_recency_only":       _RECENCY_ONLY,                         # isolated: remove 3 recency features only
     "no_recency_regularity": _RECENCY_REGULARITY,                  # CRT-010/012 GRP-3: all engagement-proximity
     "static_only":           _WEEKLY_SNAPSHOT + _TRAJ + ["week"],  # keeps only enrollment anchors
+}
+
+# For D03c under the leakage-guarded contract: the recency/time features are
+# excluded from the full model (they were the leakage source), so the recency
+# ablation variants are no longer applicable. Only the trajectory and static
+# ablations remain meaningful. `week` is already excluded, so static_only just
+# drops the weekly snapshot + trajectory blocks, keeping enrollment anchors.
+VARIANTS_D03C = {
+    "full_v2":       [],
+    "no_trajectory": _TRAJ,
+    "static_only":   _WEEKLY_SNAPSHOT + _TRAJ,
 }
 
 # For D05
@@ -233,6 +260,46 @@ def _bootstrap_delta_ci(
                 events[idx].astype(bool), durations[idx], risk_var[idx]
             )[0]
             deltas.append(c_f - c_v)
+        except Exception:
+            pass
+    if len(deltas) < 10:
+        return float("nan"), float("nan")
+    return float(np.percentile(deltas, 2.5)), float(np.percentile(deltas, 97.5))
+
+
+def _bootstrap_delta_ci_td(
+    surv_full: pd.DataFrame,
+    surv_var: pd.DataFrame,
+    durations: np.ndarray,
+    events: np.ndarray,
+    seed: int,
+    n_boot: int = N_BOOT_DELTA,
+) -> tuple[float, float]:
+    """Bootstrap 95% CI for ΔC = C_variant − C_full using the SAME time-dependent
+    (Antolini) concordance estimator as the reported point estimate.
+
+    R1.8: the previous D03c CI bootstrapped Harrell's C on a 1−S(t_max) risk
+    proxy while the point ΔC used ``concordance_td`` — two different estimators,
+    so the point estimate could fall outside its own CI. Here we resample users
+    (columns) and recompute ``EvalSurv(...).concordance_td()`` for both models,
+    so the interval is on ΔC directly and sign-consistent with the point value.
+    """
+    rng = np.random.default_rng(seed)
+    n = surv_full.shape[1]
+    full_arr = surv_full.to_numpy()
+    var_arr = surv_var.to_numpy()
+    idx_grid = surv_full.index
+    deltas: list[float] = []
+    for _ in range(n_boot):
+        idx = rng.choice(n, size=n, replace=True)
+        try:
+            dur_b = durations[idx]
+            ev_b = events[idx].astype(bool)
+            sf = pd.DataFrame(full_arr[:, idx], index=idx_grid, columns=np.arange(n))
+            sv = pd.DataFrame(var_arr[:, idx], index=idx_grid, columns=np.arange(n))
+            c_f = EvalSurv(surv=sf, durations=dur_b, events=ev_b, censor_surv="km").concordance_td()
+            c_v = EvalSurv(surv=sv, durations=dur_b, events=ev_b, censor_surv="km").concordance_td()
+            deltas.append(float(c_v) - float(c_f))
         except Exception:
             pass
     if len(deltas) < 10:
@@ -384,17 +451,36 @@ def load_enrollment(ctx: PipelineContext) -> tuple[pd.DataFrame, pd.DataFrame]:
     return train_df, test_df
 
 
-def panel_to_user_level(panel: pd.DataFrame, avail_feats: list[str]) -> pd.DataFrame:
-    """Aggregate panel to last-week features per user (for D03c)."""
+def panel_to_user_level(
+    panel: pd.DataFrame,
+    avail_feats: list[str],
+    landmark_week: int | None = None,
+) -> pd.DataFrame:
+    """Aggregate panel to per-user features (for D03c).
+
+    R2.6 leakage fix: when ``landmark_week`` is given, features are snapshotted
+    as of that landmark (last panel row with ``week <= landmark_week``) instead
+    of the terminal row, and only users still at risk at the landmark
+    (observed ``duration >= landmark_week``) are retained. This removes the
+    duration-proxy / terminal-state leakage present in the naive last-row
+    aggregation.
+    """
     panel = panel.sort_values([ID_COL, "week"])
-    last_rows = panel.groupby(ID_COL, sort=False).last().reset_index()
     user_summary = panel.groupby(ID_COL, sort=False).agg(
         duration=(DURATION_COL, "first"),
         event=(EVENT_COL, "first"),
     ).reset_index()
+    if landmark_week is not None:
+        # Restrict to users still at risk at the landmark.
+        at_risk = user_summary["duration"] >= float(landmark_week)
+        user_summary = user_summary[at_risk].reset_index(drop=True)
+        snap_panel = panel[panel["week"] <= landmark_week]
+        feat_rows = snap_panel.groupby(ID_COL, sort=False).last().reset_index()
+    else:
+        feat_rows = panel.groupby(ID_COL, sort=False).last().reset_index()
     user_summary.loc[user_summary["duration"] <= 0, "duration"] = 0.5
-    feat_cols = [f for f in avail_feats if f in last_rows.columns]
-    return user_summary.merge(last_rows[[ID_COL] + feat_cols], on=ID_COL, how="left")
+    feat_cols = [f for f in avail_feats if f in feat_rows.columns]
+    return user_summary.merge(feat_rows[[ID_COL] + feat_cols], on=ID_COL, how="left")
 
 
 def build_preprocessor(cat_feats: list[str], num_feats: list[str]) -> ColumnTransformer:
@@ -555,7 +641,13 @@ def _compute_ibs_from_surv_df(
     events_test: np.ndarray,
     surv_df: pd.DataFrame,
 ) -> float:
-    eval_times = PCHAZARD_IBS_HORIZONS[PCHAZARD_IBS_HORIZONS < min(durations_train.max(), durations_test.max())]
+    # R2.6: with the landmark snapshot, the minimum observed duration is >= the
+    # landmark week, so eval_times must lie strictly inside the test follow-up.
+    _upper = min(durations_train.max(), durations_test.max())
+    _lower = max(float(durations_train.min()), float(durations_test.min()))
+    eval_times = PCHAZARD_IBS_HORIZONS[
+        (PCHAZARD_IBS_HORIZONS < _upper) & (PCHAZARD_IBS_HORIZONS > _lower)
+    ]
     if len(eval_times) < 2:
         raise ValueError("Insufficient follow-up to compute IBS on predefined horizons.")
 
@@ -580,12 +672,12 @@ def run_f1_d03c(
     set_seed(ctx.seed)
 
     rows = []
-    risk_store_d03c: dict[str, np.ndarray] = {}
+    surv_store_d03c: dict[str, pd.DataFrame] = {}
     durations_test_d03c: np.ndarray | None = None
     events_test_d03c: np.ndarray | None = None
-    for variant, drop_feats in VARIANTS_DYNAMIC.items():
+    for variant, drop_feats in VARIANTS_D03C.items():
         log_progress("F1.D03c", f"variant={variant}  dropping {len(drop_feats)} features")
-        # D03c includes "week" as a feature; only drop it in static_only
+        # R2.6: leakage-guarded contract — terminal-state features already excluded
         avail_temp = [f for f in TEMPORAL_FEATURES_D03C if f not in drop_feats]
         avail_feats = [f for f in (CATEGORICAL_FEATURES + avail_temp) if f in train_panel.columns]
         cat_avail = [f for f in CATEGORICAL_FEATURES if f in avail_feats]
@@ -593,8 +685,8 @@ def run_f1_d03c(
         log_progress("F1.D03c", f"  features remaining: {len(avail_feats)}")
 
         try:
-            train_df = panel_to_user_level(train_panel, avail_feats)
-            test_df  = panel_to_user_level(test_panel,  avail_feats)
+            train_df = panel_to_user_level(train_panel, avail_feats, landmark_week=LANDMARK_WEEK_D03C)
+            test_df  = panel_to_user_level(test_panel,  avail_feats, landmark_week=LANDMARK_WEEK_D03C)
             preprocessor = build_preprocessor(cat_avail, num_avail)
 
             X_train = np.asarray(
@@ -643,8 +735,9 @@ def run_f1_d03c(
                 events_test=events_test,
                 surv_df=surv_df,
             )
-            # Use 1 − S(t_max) as monotone risk proxy for bootstrap ΔC
-            risk_store_d03c[variant] = 1.0 - surv_df.iloc[-1].to_numpy(dtype=float)
+            # R1.8: store the full survival curve so the ΔC CI can be
+            # bootstrapped with the SAME concordance_td estimator as the point.
+            surv_store_d03c[variant] = surv_df
             if durations_test_d03c is None:
                 durations_test_d03c = durations_test
                 events_test_d03c = events_test
@@ -665,18 +758,20 @@ def run_f1_d03c(
             "ibs": ibs,
         })
 
-    # Bootstrap 95% CI for ΔC = C_full − C_variant
-    full_risk_d03c = risk_store_d03c.get("full_v2")
+    # R1.8: Bootstrap 95% CI for ΔC = C_variant − C_full using concordance_td
+    # (the same estimator as the reported point c_index), so the interval is
+    # sign-consistent with ΔC.
+    full_surv_d03c = surv_store_d03c.get("full_v2")
     for row in rows:
-        if row["variant"] == "full_v2" or full_risk_d03c is None or durations_test_d03c is None:
+        if row["variant"] == "full_v2" or full_surv_d03c is None or durations_test_d03c is None:
             row["delta_c_ci_lo"] = float("nan")
             row["delta_c_ci_hi"] = float("nan")
         else:
-            var_risk = risk_store_d03c.get(row["variant"])
-            if var_risk is not None:
-                lo, hi = _bootstrap_delta_ci(
-                    events_test_d03c, durations_test_d03c,
-                    full_risk_d03c, var_risk, ctx.seed,
+            var_surv = surv_store_d03c.get(row["variant"])
+            if var_surv is not None:
+                lo, hi = _bootstrap_delta_ci_td(
+                    full_surv_d03c, var_surv,
+                    durations_test_d03c, events_test_d03c, ctx.seed,
                 )
             else:
                 lo, hi = float("nan"), float("nan")

@@ -1,0 +1,25 @@
+model_id,Model,Family,C_index_harrell,n_test,score,target
+d19e5,Ridge-Cox Ensemble (E4),Meta,0.8926397991634938,16830,lp,overall_ranking
+d05,DeepSurv,B,0.8390912740180198,16830,log_risk,overall_ranking
+d04c,TV-Cox (Andersen-Gill),A,0.8348827739594609,16830,partial_hazard,overall_ranking
+d13,XGBoost AFT,B,0.8274804492487574,16830,risk52,risk_by_52w
+d09,RSF,B,0.8210273325062615,16830,risk52,risk_by_52w
+d10,GB-Cox,B,0.8154056861689515,16830,risk52,risk_by_52w
+d14,MTLR,B,0.7626177622001459,16830,risk52,risk_by_52w
+d04,Cox PH,B,0.7536145138774372,16830,risk52,risk_by_52w
+d11,Weibull AFT,B,0.7459630909722499,16830,risk52,risk_by_52w
+d12,Royston-Parmar,B,0.745325668136188,16830,risk52,risk_by_52w
+d18,Fine & Gray,B*,0.7311570779867314,16830,risk52_overall,risk_by_52w
+d17,Cure Mixture,B*,0.7070077315696615,16830,risk52,risk_by_52w
+d15,DeepHit,B,0.6380058588878986,16830,risk52,risk_by_52w
+d07a,GBM-WH,A,0.6070228129780838,0,timedep_stored,time_dependent_not_cross_ranked
+d07b,GBM-WH (weighted),A,0.6025091929467111,0,timedep_stored,time_dependent_not_cross_ranked
+d08a,CB-WH,A,0.601856723848123,0,timedep_stored,time_dependent_not_cross_ranked
+d08b,CB-WH (weighted),A,0.600556859576153,0,timedep_stored,time_dependent_not_cross_ranked
+d03c,PC-Hazard (landmark),A,0.5971219470433937,5120,risk52,risk_by_52w
+d03b,DTH-Neural (weighted),A,0.5784287977057706,0,timedep_stored,time_dependent_not_cross_ranked
+d03a,DTH-Neural,A,0.577986952231494,0,timedep_stored,time_dependent_not_cross_ranked
+d02a,DTH-Logistic,A,0.5225735456037895,0,timedep_stored,time_dependent_not_cross_ranked
+d02b,DTH-Logistic (weighted),A,0.5134571668654829,0,timedep_stored,time_dependent_not_cross_ranked
+d06a,PPE,A,0.46855214328836964,0,timedep_stored,time_dependent_not_cross_ranked
+d06b,PPE (weighted),A,0.4471528425018003,0,timedep_stored,time_dependent_not_cross_ranked

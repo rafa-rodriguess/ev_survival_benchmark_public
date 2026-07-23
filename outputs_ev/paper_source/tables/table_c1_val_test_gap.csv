@@ -1,0 +1,5 @@
+Model,Validation C-index,Test C-index,Gap
+TV-Cox,0.8377,0.8349,-0.003
+PCHazard,0.6723,0.6559,-0.016
+DeepSurv,selected by val. loss,0.7752,-
+Ridge-Cox Ensemble (E4),(3-fold GroupKFold CV on val set),0.8471,-

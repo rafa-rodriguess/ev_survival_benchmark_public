@@ -1,0 +1,16 @@
+Model,Horizon (weeks),ACE
+PCHazard,12,0.0193
+PCHazard,24,0.0223
+PCHazard,52,0.0121
+DeepSurv,12,0.0966
+DeepSurv,24,0.0766
+DeepSurv,52,0.0487
+RSF,12,0.0314
+RSF,24,0.0344
+RSF,52,0.0288
+Cox PH,12,0.1433
+Cox PH,24,0.1248
+Cox PH,52,0.0809
+DeepHit,12,0.0704
+DeepHit,24,0.0412
+DeepHit,52,0.0195

@@ -1,0 +1,26 @@
+{
+  "stage": "D17",
+  "script": "ev_bench_D_17_cure_mixture.py",
+  "run_timestamp": "2026-04-23 02:06:10 UTC",
+  "seed": 42,
+  "model_family": "parametric_cure_mixture",
+  "description": "Logistic cure fraction + Weibull AFT for susceptibles. S(t|x) = (1-pi) + pi*S_weibull(t|x).",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "best_penalizer": 0.001,
+  "best_logit_C": 0.1,
+  "best_val_ci": 0.6698277960180465,
+  "n_features_encoded": 12,
+  "n_features_out": 12,
+  "train_users": 30917,
+  "test_users": 16749,
+  "c_index": 0.428217952131625,
+  "ibs": 0.18317716311989365,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

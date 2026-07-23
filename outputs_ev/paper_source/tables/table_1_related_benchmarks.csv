@@ -1,0 +1,6 @@
+Study,Domain,n,TVCs,Ensemble,Ablation,Public dataset
+Mozer et al. (2000),Telecom churn,-,No,No,No,No
+Steck et al. (2008),Telecom churn,-,No,No,No,No
+Gerekos et al.,Streaming,-,No,Yes,No,No
+Sonabend et al. (2021),Clinical,-,Yes,Yes,No,Yes
+This paper,EV charging,"56,115",Yes,Yes,Yes,Yes

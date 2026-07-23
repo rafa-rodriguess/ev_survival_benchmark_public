@@ -1,0 +1,21 @@
+model_id,model_label,horizon_weeks,uno_auc,n_test,notes
+D03c,PC-Hazard,4,0.9004,5120,Uno IPCW-weighted AUC
+D03c,PC-Hazard,8,0.7145,5120,Uno IPCW-weighted AUC
+D03c,PC-Hazard,12,0.6082,5120,Uno IPCW-weighted AUC
+D03c,PC-Hazard,24,0.6286,5120,Uno IPCW-weighted AUC
+D03c,PC-Hazard,52,0.6223,5120,Uno IPCW-weighted AUC
+D04c,TV-Cox (AG),4,0.8412,16830,Uno IPCW-weighted AUC
+D04c,TV-Cox (AG),8,0.8404,16830,Uno IPCW-weighted AUC
+D04c,TV-Cox (AG),12,0.8459,16830,Uno IPCW-weighted AUC
+D04c,TV-Cox (AG),24,0.8333,16830,Uno IPCW-weighted AUC
+D04c,TV-Cox (AG),52,0.799,16830,Uno IPCW-weighted AUC
+D09,RSF,4,0.8361,16830,Uno IPCW-weighted AUC
+D09,RSF,8,0.8242,16830,Uno IPCW-weighted AUC
+D09,RSF,12,0.7977,16830,Uno IPCW-weighted AUC
+D09,RSF,24,0.7804,16830,Uno IPCW-weighted AUC
+D09,RSF,52,0.8154,16830,Uno IPCW-weighted AUC
+D15,DeepHit,4,0.8292,16830,Uno IPCW-weighted AUC
+D15,DeepHit,8,0.8071,16830,Uno IPCW-weighted AUC
+D15,DeepHit,12,0.779,16830,Uno IPCW-weighted AUC
+D15,DeepHit,24,0.7907,16830,Uno IPCW-weighted AUC
+D15,DeepHit,52,0.8362,16830,Uno IPCW-weighted AUC

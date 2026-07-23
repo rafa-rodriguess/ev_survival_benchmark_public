@@ -1,0 +1,156 @@
+[
+  {
+    "model_id": "D03c",
+    "model_label": "PC-Hazard",
+    "n_candidates": 12,
+    "criterion": "val_ci",
+    "val_score_min": 0.7130618039316546,
+    "val_score_max": 0.7147455659748425,
+    "higher_is_better": true,
+    "selected_candidate_id": 10,
+    "selected_config_json": "{\"hidden_layers\": \"[256, 128, 64]\", \"dropout\": 0.3, \"lr\": 0.0005, \"batch_size\": 256, \"epochs\": 80}"
+  },
+  {
+    "model_id": "D04",
+    "model_label": "Cox PH",
+    "n_candidates": 23,
+    "criterion": "val_cindex",
+    "val_score_min": 0.6769806230342262,
+    "val_score_max": 0.7612973959669028,
+    "higher_is_better": true,
+    "selected_candidate_id": 1,
+    "selected_config_json": "{\"penalizer\": 0.001, \"l1_ratio\": 0.0}"
+  },
+  {
+    "model_id": "D04b",
+    "model_label": "Cox-Frailty",
+    "n_candidates": 4,
+    "criterion": "val_ci",
+    "val_score_min": 0.7461230055383968,
+    "val_score_max": 0.7481195282584582,
+    "higher_is_better": true,
+    "selected_candidate_id": 1,
+    "selected_config_json": "{\"penalizer\": 0.001, \"l1_ratio\": 0.0}"
+  },
+  {
+    "model_id": "D04c",
+    "model_label": "TV-Cox (AG)",
+    "n_candidates": 12,
+    "criterion": "val_ci",
+    "val_score_min": 0.7512527091914152,
+    "val_score_max": 0.837657704637807,
+    "higher_is_better": true,
+    "selected_candidate_id": 5,
+    "selected_config_json": "{\"penalizer\": 0.001, \"l1_ratio\": 0.5}"
+  },
+  {
+    "model_id": "D09",
+    "model_label": "RSF",
+    "n_candidates": 12,
+    "criterion": "val_cindex",
+    "val_score_min": 0.706133699016585,
+    "val_score_max": 0.7932527405698473,
+    "higher_is_better": true,
+    "selected_candidate_id": 10,
+    "selected_config_json": "{\"n_estimators\": 500, \"min_samples_leaf\": 3, \"max_depth\": \"8\", \"max_features\": \"0.8\"}"
+  },
+  {
+    "model_id": "D10",
+    "model_label": "GB-Cox",
+    "n_candidates": 12,
+    "criterion": "val_cindex",
+    "val_score_min": 0.7960334673391612,
+    "val_score_max": 0.8181519000014195,
+    "higher_is_better": true,
+    "selected_candidate_id": 7,
+    "selected_config_json": "{\"n_estimators\": 200.0, \"learning_rate\": 0.1, \"max_depth\": 3.0, \"min_samples_leaf\": 5.0}"
+  },
+  {
+    "model_id": "D11",
+    "model_label": "Weibull AFT",
+    "n_candidates": 6,
+    "criterion": "val_cindex",
+    "val_score_min": 0.7350847899015097,
+    "val_score_max": 0.7447956423890165,
+    "higher_is_better": true,
+    "selected_candidate_id": 1,
+    "selected_config_json": "{\"penalizer\": 0.001, \"l1_ratio\": 0.0}"
+  },
+  {
+    "model_id": "D12",
+    "model_label": "Royston-Parmar",
+    "n_candidates": 5,
+    "criterion": "val_cindex",
+    "val_score_min": 0.7506886445189723,
+    "val_score_max": 0.7542596221588511,
+    "higher_is_better": true,
+    "selected_candidate_id": 1,
+    "selected_config_json": "{\"n_baseline_knots\": 2.0, \"penalizer\": 0.001}"
+  },
+  {
+    "model_id": "D13",
+    "model_label": "XGBoost AFT",
+    "n_candidates": 12,
+    "criterion": "val_score",
+    "val_score_min": -1.4363004739369638,
+    "val_score_max": -1.3246980021506187,
+    "higher_is_better": true,
+    "selected_candidate_id": 10,
+    "selected_config_json": "{\"n_estimators\": 500, \"learning_rate\": 0.05, \"max_depth\": 4, \"aft_distribution\": \"logistic\", \"aft_scale\": 1.0}"
+  },
+  {
+    "model_id": "D14",
+    "model_label": "MTLR",
+    "n_candidates": 12,
+    "criterion": "val_ci",
+    "val_score_min": 0.4188818743887458,
+    "val_score_max": 0.48068521382475066,
+    "higher_is_better": true,
+    "selected_candidate_id": 4,
+    "selected_config_json": "{\"hidden_layers\": \"[128, 128, 64]\", \"dropout\": 0.3, \"lr\": 0.0005, \"batch_size\": 512, \"epochs\": 80}"
+  },
+  {
+    "model_id": "D15",
+    "model_label": "DeepHit",
+    "n_candidates": 12,
+    "criterion": "val_ci",
+    "val_score_min": 0.6204349253296966,
+    "val_score_max": 0.6335949529440031,
+    "higher_is_better": true,
+    "selected_candidate_id": 11,
+    "selected_config_json": "{\"hidden_layers\": \"[128, 128]\", \"dropout\": 0.1, \"lr\": 0.001, \"alpha\": 0.2, \"sigma\": 0.1, \"batch_size\": 1024, \"epochs\": 100}"
+  },
+  {
+    "model_id": "D17",
+    "model_label": "Cure Mixture",
+    "n_candidates": 12,
+    "criterion": "val_ci",
+    "val_score_min": 0.6793522463401305,
+    "val_score_max": 0.6967616190707853,
+    "higher_is_better": true,
+    "selected_candidate_id": 5,
+    "selected_config_json": "{\"penalizer\": 0.001, \"logit_C\": 0.1}"
+  },
+  {
+    "model_id": "D18",
+    "model_label": "Fine-Gray",
+    "n_candidates": 12,
+    "criterion": "val_ci_cause1",
+    "val_score_min": 0.772198601168308,
+    "val_score_max": 0.7857478631693576,
+    "higher_is_better": true,
+    "selected_candidate_id": 1,
+    "selected_config_json": "{\"penalizer\": 0.001, \"l1_ratio\": 0.0}"
+  },
+  {
+    "model_id": "D05",
+    "model_label": "DeepSurv",
+    "n_candidates": 24,
+    "criterion": "best_val_loss",
+    "val_score_min": 7.683141708374023,
+    "val_score_max": 7.765295028686523,
+    "higher_is_better": false,
+    "selected_candidate_id": 19,
+    "selected_config_json": "{\"hidden_dims\": \"[128, 64]\", \"dropout\": 0.1, \"learning_rate\": 0.001, \"weight_decay\": 1e-05}"
+  }
+]

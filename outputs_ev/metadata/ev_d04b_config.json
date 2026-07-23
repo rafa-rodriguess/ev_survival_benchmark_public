@@ -1,0 +1,35 @@
+{
+  "stage": "D04b",
+  "script": "ev_bench_D_04b_strat_cox.py",
+  "run_timestamp": "2026-04-22 18:47:32 UTC",
+  "seed": 42,
+  "model_family": "stratified_cox_ph",
+  "strata": [
+    "location_group"
+  ],
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "numeric_features": [
+    "kwh_first_4_weeks",
+    "sessions_first_4_weeks",
+    "avg_temp_first_4_weeks",
+    "fault_rate_first_4_weeks",
+    "is_user_stop_rate_first_4_weeks",
+    "first_session_month"
+  ],
+  "model_notes": "Stratified Cox PH — strata=location_group (6 groups). Approximation to Cox frailty. No random effects.",
+  "best_penalizer": 0.001,
+  "best_l1_ratio": 0.0,
+  "best_val_ci": 0.6399541461763674,
+  "train_users": 30917,
+  "test_users": 16749,
+  "c_index": 0.44116468309361134,
+  "ibs": 0.16841107403257266,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

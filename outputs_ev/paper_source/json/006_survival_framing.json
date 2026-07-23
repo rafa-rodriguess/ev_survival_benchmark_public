@@ -1,0 +1,6 @@
+{
+  "churn_gap_days": 90,
+  "revisit_rate": 0.1213,
+  "n_revisit_users": 6809,
+  "total_users": 56115
+}

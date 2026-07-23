@@ -1,0 +1,20 @@
+{
+  "sessions_total": 441077,
+  "sessions_anomalous_excluded": 81934,
+  "users_cohort": 56115,
+  "charging_posts": 92,
+  "districts": [
+    "Nanhu",
+    "Tongxiang",
+    "Xiuzhou"
+  ],
+  "location_groups": 6,
+  "observation_window": [
+    "2020-01-01",
+    "2021-12-31"
+  ],
+  "train_users": 30854,
+  "test_users": 16830,
+  "revisit_rate": 0.1213,
+  "churn_gap_days_used": 90
+}

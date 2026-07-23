@@ -1,0 +1,10 @@
+{
+  "shap_rank_spearman_rho": 0.792,
+  "shap_rank_spearman_pval": 0.0,
+  "shap_n_common_features": 23,
+  "shap_pct_trajectory_gbm": 13.6,
+  "shap_pct_trajectory_cbm": 18.4,
+  "shap_top1_gbm": "num__n_sessions_week",
+  "shap_top1_cbm": "week",
+  "shap_week_rank_gbm": 2
+}

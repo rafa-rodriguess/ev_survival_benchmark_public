@@ -1,0 +1,39 @@
+{
+  "stage": "D13",
+  "script": "ev_bench_D_13_xgboost_aft.py",
+  "run_timestamp": "2026-04-23 00:45:38 UTC",
+  "seed": 42,
+  "model_family": "xgboost_aft",
+  "duration_col": "event_time_weeks",
+  "event_col": "delta",
+  "categorical_features": [
+    "location_group"
+  ],
+  "numeric_features": [
+    "kwh_first_4_weeks",
+    "sessions_first_4_weeks",
+    "avg_temp_first_4_weeks",
+    "fault_rate_first_4_weeks",
+    "is_user_stop_rate_first_4_weeks",
+    "first_session_month"
+  ],
+  "n_features_encoded": 12,
+  "n_features_out": 12,
+  "best_aft_distribution": "normal",
+  "best_aft_scale": 1.5,
+  "best_n_estimators": 300,
+  "best_learning_rate": 0.05,
+  "best_max_depth": 3,
+  "best_val_nloglik": 1.6132080661826291,
+  "train_users": 30917,
+  "test_users": 16749,
+  "c_index": 0.5338057072797215,
+  "ibs": 0.13066462467730663,
+  "benchmark_horizons": [
+    4,
+    8,
+    12,
+    24,
+    52
+  ]
+}

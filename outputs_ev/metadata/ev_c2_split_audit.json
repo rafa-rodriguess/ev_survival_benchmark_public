@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-04-22 18:25:10 UTC",
+  "split_type": "chronological",
+  "cutoff_date": "2021-07-30",
+  "cutoff_percentile": 0.7,
+  "seed": 42,
+  "splits": [
+    {
+      "split": "train",
+      "n_users": 30917,
+      "n_churned": 29854,
+      "churn_rate": 0.9656,
+      "median_event_time_weeks": 0.0,
+      "first_session_date_min": "2020-01-01",
+      "first_session_date_max": "2021-07-30"
+    },
+    {
+      "split": "val",
+      "n_users": 8433,
+      "n_churned": 8143,
+      "churn_rate": 0.9656,
+      "median_event_time_weeks": 0.0,
+      "first_session_date_min": "2020-01-01",
+      "first_session_date_max": "2021-07-30"
+    },
+    {
+      "split": "test",
+      "n_users": 16749,
+      "n_churned": 5046,
+      "churn_rate": 0.3013,
+      "median_event_time_weeks": 4.71,
+      "first_session_date_min": "2021-07-31",
+      "first_session_date_max": "2021-12-31"
+    }
+  ],
+  "leakage_check": "pass"
+}

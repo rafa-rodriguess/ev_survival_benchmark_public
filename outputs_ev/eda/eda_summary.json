@@ -1,0 +1,145 @@
+{
+  "revisit_rate_threshold": 0.1,
+  "gap_analysis": {
+    "revisit_rate": 0.1213,
+    "n_revisit_users": 6809,
+    "total_users": 56115,
+    "gap_quantiles": {
+      "pct_gaps_le_60d": 96.73,
+      "pct_gaps_le_90d": 97.86,
+      "pct_gaps_le_120d": 98.49,
+      "pct_gaps_le_180d": 99.17
+    },
+    "churn_gap_days_used": 90
+  },
+  "km_by_group": {
+    "logrank_stat": 75.9324,
+    "logrank_pval": 0.0,
+    "logrank_significant": true,
+    "n_valid_users": 23722,
+    "n_zero_time_excluded": 32377
+  },
+  "cure_fraction": {
+    "km_plateau": 0.0979,
+    "km_at_t90": 0.3705,
+    "cure_fraction_estimate": 0.0979,
+    "cure_gate_threshold": 0.05,
+    "d17_activated": true
+  },
+  "covid": {
+    "breakpoint_date": "2020-01-23",
+    "chow_f_stat": 1.1229,
+    "chow_pval": 0.329369,
+    "chow_significant": false,
+    "covid_is_structural_break": false
+  },
+  "cindex_ranking": {
+    "top_feature": "first_session_month",
+    "top_cindex": 0.6533,
+    "feature_rankings": [
+      {
+        "feature": "first_session_month",
+        "c_index": 0.6533
+      },
+      {
+        "feature": "kwh_first_4_weeks",
+        "c_index": 0.5886
+      },
+      {
+        "feature": "sessions_first_4_weeks",
+        "c_index": 0.5779
+      },
+      {
+        "feature": "total_sessions",
+        "c_index": 0.5028
+      },
+      {
+        "feature": "neg_total_sessions",
+        "c_index": 0.5028
+      }
+    ]
+  },
+  "kendall": {
+    "kendall_threshold": 0.7,
+    "multicollinear_pairs": [],
+    "n_flagged": 0
+  },
+  "event_summary": {
+    "overall": {
+      "n": 56099,
+      "n_churned": 43043,
+      "churn_rate": 0.7673,
+      "median_event_time_weeks": 0.0
+    },
+    "by_location_group": [
+      {
+        "location_group": "Leisure",
+        "n": 7817,
+        "n_churned": 6392.0,
+        "churn_rate": 0.8177,
+        "median_t": 0.0
+      },
+      {
+        "location_group": "Industrial_business",
+        "n": 5873,
+        "n_churned": 4706.0,
+        "churn_rate": 0.8013,
+        "median_t": 0.57
+      },
+      {
+        "location_group": "Highway",
+        "n": 29161,
+        "n_churned": 22248.0,
+        "churn_rate": 0.7629,
+        "median_t": 0.0
+      },
+      {
+        "location_group": "Urban_commercial",
+        "n": 7752,
+        "n_churned": 5738.0,
+        "churn_rate": 0.7402,
+        "median_t": 0.14
+      },
+      {
+        "location_group": "Institutional",
+        "n": 1984,
+        "n_churned": 1458.0,
+        "churn_rate": 0.7349,
+        "median_t": 1.14
+      },
+      {
+        "location_group": "Transit",
+        "n": 3512,
+        "n_churned": 2501.0,
+        "churn_rate": 0.7121,
+        "median_t": 0.71
+      }
+    ],
+    "by_district": [
+      {
+        "district_name": "Nanhu",
+        "n": 6685,
+        "n_churned": 5446.0,
+        "churn_rate": 0.8147,
+        "median_t": 0.0
+      },
+      {
+        "district_name": "Tongxiang",
+        "n": 17723,
+        "n_churned": 13650.0,
+        "churn_rate": 0.7702,
+        "median_t": 0.0
+      },
+      {
+        "district_name": "Xiuzhou",
+        "n": 31691,
+        "n_churned": 23947.0,
+        "churn_rate": 0.7556,
+        "median_t": 0.0
+      }
+    ],
+    "low_event_rate_flag": false
+  },
+  "generated_at": "2026-04-22T18:24:30.770199+00:00",
+  "pipeline_stage": "A5_eda"
+}

@@ -82,11 +82,24 @@ TEMPORAL_FEATURES = [
     "kwh_first_4_weeks", "sessions_first_4_weeks",
     "fault_rate_first_4_weeks", "is_user_stop_rate_first_4_weeks",
 ]
+# R2.6 leakage fix: exclude terminal-state / duration-proxy features that
+# leak the outcome when the panel is collapsed to a single row per user.
+# `week` on the terminal row equals the duration; recency/streak/cumulative_*
+# and their lag/delta variants encode how long the user survived.
+LEAKY_TERMINAL_FEATURES = [
+    "week", "recency", "streak", "cumulative_sessions",
+    "lag1_recency", "delta_recency",
+]
+TEMPORAL_FEATURES = [f for f in TEMPORAL_FEATURES if f not in LEAKY_TERMINAL_FEATURES]
 ALL_FEATURES = CATEGORICAL_FEATURES + TEMPORAL_FEATURES
 VALIDATION_FRACTION = 0.10
 LOW_VARIANCE_THRESHOLD = 1e-12
 MODEL_ID = "ev_d03c"
 NUM_DURATIONS = 50  # Number of piecewise intervals for PCHazard
+# R2.6: landmark week for the enrollment-window snapshot. Features are taken
+# as of this week (information available by week LANDMARK_WEEK), and only users
+# still at risk at the landmark (observed duration >= LANDMARK_WEEK) are kept.
+LANDMARK_WEEK = 4
 
 PCHAZARD_TUNING_GRID: tuple[dict[str, Any], ...] = (
     {"candidate_id":  1, "hidden_layers": [64,  32      ], "dropout": 0.2, "lr": 1e-3, "batch_size":  256, "epochs":  50},
@@ -214,34 +227,53 @@ def load_panel_splits(ctx) -> tuple[pd.DataFrame, pd.DataFrame]:
     ).fetchdf()
     log_progress("2", f"train panel: {train_panel.shape}  test panel: {test_panel.shape}")
 
-    def panel_to_user_level(panel_df: pd.DataFrame) -> pd.DataFrame:
-        """Select the last observed week per user — most recent features before event/censoring."""
+    def panel_to_user_level(panel_df: pd.DataFrame) -> tuple[pd.DataFrame, list[str], int]:
+        """Landmark snapshot at week LANDMARK_WEEK (R2.6 leakage fix).
+
+        The previous implementation collapsed each user to their *last* panel
+        row (the event/censoring week), which leaks the outcome: `week` equals
+        the duration and recency/streak/cumulative_* encode survival length,
+        yielding artefactual near-unity AUC. We instead take the feature
+        snapshot as of a fixed landmark (week LANDMARK_WEEK) and restrict the
+        cohort to users still at risk at the landmark (observed duration
+        >= LANDMARK_WEEK). Leaky terminal-state features are also dropped from
+        the feature set (see LEAKY_TERMINAL_FEATURES).
+        """
         panel_df = panel_df.sort_values([ID_COL, "week"])
-        # Clamp available features
         available_features = [f for f in ALL_FEATURES if f in panel_df.columns]
-        # Last-week aggregate: last row per user (sorted by week)
-        last_rows = panel_df.groupby(ID_COL, sort=False).last().reset_index()
-        # Get duration and event per user
+        # Duration and event per user (constant per user in the panel)
         user_summary = panel_df.groupby(ID_COL, sort=False).agg(
             duration=(DURATION_COL, "first"),
             event=(EVENT_COL, "first"),
         ).reset_index()
+        n_total = len(user_summary)
+        # Landmark restriction: keep users still at risk at the landmark week
+        at_risk = user_summary["duration"] >= float(LANDMARK_WEEK)
+        n_excluded = int((~at_risk).sum())
+        user_summary = user_summary[at_risk].copy()
+        # Feature snapshot as of the landmark: last panel row with week <= LANDMARK_WEEK
+        lm_panel = panel_df[panel_df["week"] <= LANDMARK_WEEK]
+        landmark_rows = lm_panel.groupby(ID_COL, sort=False).last().reset_index()
         # Clamping
         user_summary.loc[user_summary["duration"] <= 0, "duration"] = 0.5
-        # Join features from last row
-        result = user_summary.merge(last_rows[[ID_COL] + available_features], on=ID_COL, how="left")
-        return result, available_features
+        result = user_summary.merge(landmark_rows[[ID_COL] + available_features], on=ID_COL, how="left")
+        log_progress("2", f"landmark week={LANDMARK_WEEK}: excluded {n_excluded}/{n_total} "
+                            f"({100.0*n_excluded/max(n_total,1):.1f}%) early-exit users not at risk at landmark")
+        return result, available_features, n_excluded
 
-    train_df, avail_feats = panel_to_user_level(train_panel)
-    test_df, _ = panel_to_user_level(test_panel)
+    train_df, avail_feats, n_excl_train = panel_to_user_level(train_panel)
+    test_df, _, n_excl_test = panel_to_user_level(test_panel)
 
     log_progress("2", f"train users: {len(train_df):,}  events={int(train_df['event'].sum())}")
     log_progress("2", f"test users:  {len(test_df):,}   events={int(test_df['event'].sum())}")
     log_progress("2", f"Available features ({len(avail_feats)}): {avail_feats}")
 
-    audit_df = pd.DataFrame({"key": ["stage", "train_users", "test_users", "n_features", "feature_source"],
+    audit_df = pd.DataFrame({"key": ["stage", "train_users", "test_users", "n_features", "feature_source",
+                                      "landmark_week", "early_exit_excluded_train", "early_exit_excluded_test"],
                               "value": [STAGE_ID, str(len(train_df)), str(len(test_df)),
-                                        str(len(avail_feats)), "ev_panel_weekly last-week features"]})
+                                        str(len(avail_feats)),
+                                        f"ev_panel_weekly landmark week-{LANDMARK_WEEK} snapshot (leakage-guarded)",
+                                        str(LANDMARK_WEEK), str(n_excl_train), str(n_excl_test)]})
     materialize_table(ctx.con, audit_df, "ev_d03c_treatment_audit")
     feature_manifest_df = pd.DataFrame({"feature_name": avail_feats,
                                          "role": ["categorical" if f in CATEGORICAL_FEATURES else "temporal" for f in avail_feats]})
@@ -327,9 +359,13 @@ def tune_fit_evaluate(ctx, train_df, test_df, avail_feats) -> None:
 
     max_t_surv = float(surv_wide.index.max())
     # T2 Onda 2: standardized brier_grid bounded by test duration (inclusive upper bound)
+    # R2.6: with the week-LANDMARK_WEEK snapshot, the minimum observed duration is
+    # >= LANDMARK_WEEK, so the Brier grid must start strictly within the test
+    # follow-up window (sksurv requires all times to lie inside [t_min, t_max)).
+    _min_brier_week = max(1, int(np.ceil(float(durations_test.min()))) + 1)
     _max_brier_week = int(min(max(ctx.benchmark_horizons), int(np.floor(durations_test.max())) - 1, int(np.floor(max_t_surv))))
-    brier_grid = np.arange(1, _max_brier_week + 1, dtype=int)
-    if len(brier_grid) < 2: brier_grid = np.arange(1, max(2, int(np.floor(max_t_surv))), dtype=int)
+    brier_grid = np.arange(_min_brier_week, _max_brier_week + 1, dtype=int)
+    if len(brier_grid) < 2: brier_grid = np.arange(_min_brier_week, max(_min_brier_week + 2, int(np.floor(max_t_surv))), dtype=int)
     surv_brier_mat = np.column_stack([
         np.interp(brier_grid.astype(float), surv_wide.index.values, surv_wide[uid].values) for uid in user_ids_test
     ]).T
@@ -433,12 +469,15 @@ def tune_fit_evaluate(ctx, train_df, test_df, avail_feats) -> None:
     val_panel_raw = ctx.con.execute(
         f"SELECT p.* FROM {PANEL_TABLE} p JOIN ev_val_ids v ON p.UserID = v.UserID"
     ).fetchdf().sort_values([ID_COL, "week"])
-    val_last = val_panel_raw.groupby(ID_COL, sort=False).last().reset_index()
+    # R2.6: use the same leakage-guarded landmark snapshot as train/test
     val_summary = val_panel_raw.groupby(ID_COL, sort=False).agg(
         duration=(DURATION_COL, "first"), event=(EVENT_COL, "first")
     ).reset_index()
+    val_summary = val_summary[val_summary["duration"] >= float(LANDMARK_WEEK)].copy()
+    val_landmark = (val_panel_raw[val_panel_raw["week"] <= LANDMARK_WEEK]
+                    .groupby(ID_COL, sort=False).last().reset_index())
     val_summary.loc[val_summary["duration"] <= 0, "duration"] = 0.5
-    val_df_user = val_summary.merge(val_last[[ID_COL] + avail_feats], on=ID_COL, how="left")
+    val_df_user = val_summary.merge(val_landmark[[ID_COL] + avail_feats], on=ID_COL, how="left")
     X_val_enc = np.asarray(preprocessor.transform(val_df_user[avail_feats]), dtype=np.float32)
     keep_mask = np.var(X_train_enc, axis=0) > LOW_VARIANCE_THRESHOLD
     X_val = X_val_enc[:, keep_mask].astype(np.float32)

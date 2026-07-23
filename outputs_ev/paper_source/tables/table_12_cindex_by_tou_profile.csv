@@ -1,0 +1,6 @@
+Model,"Low-peak (n=5,617)","Medium-peak (n=11,213)",Gap
+Cox PH,0.809,0.73,0.079
+DeepSurv,0.89,0.813,0.077
+RSF,0.896,0.815,0.081
+TV-Cox,0.902,0.819,0.083
+Ridge-Cox Ensemble (E4),0.944,0.868,0.076

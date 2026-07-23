@@ -1,0 +1,7 @@
+gap_days,model,C_index,train_churn_rate,test_churn_rate
+60,Static-Cox (re-trained),0.7444,0.85,0.852
+60,TV-Cox (re-trained),0.7449,0.219,0.852
+90,Static-Cox (re-trained),0.741,0.767,0.767
+90,TV-Cox (re-trained),0.7928,0.135,0.767
+120,Static-Cox (re-trained),0.723,0.691,0.694
+120,TV-Cox (re-trained),0.8149,0.091,0.694

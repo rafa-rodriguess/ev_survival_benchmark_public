@@ -1,0 +1,9 @@
+RQ,Question,Answered in
+RQ1,Do dynamic trajectory features improve EV churn prediction?,§5.2
+RQ2,Does the impact depend on model architecture?,§5.2
+RQ3,Are entry month and temperature independent predictors?,§5.3
+RQ4,Does the ensemble outperform individual models?,§5.1
+RQ5,Do survival models outperform the binary baseline and static enrollment models?,§5.1
+RQ6,Are there systematic performance gaps across location types?,§5.5
+RQ7,Which ensemble members are critical?,§5.4
+RQ8,Os rankings de C-index generalizam do split user-estratificado (C1) para o split cronológico (C2)?,§5.X (RQ8)

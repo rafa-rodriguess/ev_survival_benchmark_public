@@ -1,0 +1,6 @@
+Quartile,n users,TV-Cox,Ridge-Cox Ensemble (E4)
+Cold,4191,0.851,0.909
+Mild,4193,0.86,0.895
+Warm,4235,0.8,0.879
+Hot,4211,0.789,0.858
+Range,-,0.071,0.051

@@ -1,0 +1,29 @@
+{
+  "title": "Split audit",
+  "text": "The train/test partition is stratified at the user level using delta by location_group, with no user identity overlap across partitions and all six location groups represented in both splits.",
+  "support": {
+    "stratification_key": "delta \u00d7 location_group",
+    "n_train": 30854,
+    "n_test": 16830,
+    "train_test_user_overlap": 0,
+    "train_location_groups": [
+      "Highway",
+      "Industrial_business",
+      "Institutional",
+      "Leisure",
+      "Transit",
+      "Urban_commercial"
+    ],
+    "test_location_groups": [
+      "Highway",
+      "Industrial_business",
+      "Institutional",
+      "Leisure",
+      "Transit",
+      "Urban_commercial"
+    ],
+    "all_location_groups_present_in_both": true,
+    "covid_q1_train": 1983,
+    "covid_q1_test": 1054
+  }
+}

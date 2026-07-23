@@ -1,0 +1,264 @@
+{
+  "pipeline_stage": "C_split_and_audit",
+  "generated_at": "2026-04-22T18:25:08.221535+00:00",
+  "split_parameters": {
+    "test_size": 0.3,
+    "val_size": 0.15,
+    "seed": 42,
+    "stratification_key": "delta \u00d7 location_group",
+    "n_train": 30854,
+    "n_val": 8415,
+    "n_test": 16830
+  },
+  "covid_q1_2020": {
+    "definition": "first_session_date in [2020-01-01, 2020-03-31]",
+    "n_train": 1983,
+    "n_val": 576,
+    "n_test": 1054
+  },
+  "audit": {
+    "overall": {
+      "train": {
+        "split": "train",
+        "n_users": 30854,
+        "n_churned": 23673,
+        "churn_rate": 0.7673,
+        "median_event_time_weeks": 0.0,
+        "n_covid_q1": 1983,
+        "pct_covid_q1": 0.0643
+      },
+      "val": {
+        "split": "val",
+        "n_users": 8415,
+        "n_churned": 6457,
+        "churn_rate": 0.7673,
+        "median_event_time_weeks": 0.0,
+        "n_covid_q1": 576,
+        "pct_covid_q1": 0.0684
+      },
+      "test": {
+        "split": "test",
+        "n_users": 16830,
+        "n_churned": 12913,
+        "churn_rate": 0.7673,
+        "median_event_time_weeks": 0.0,
+        "n_covid_q1": 1054,
+        "pct_covid_q1": 0.0626
+      },
+      "full": {
+        "split": "full",
+        "n_users": 56099,
+        "n_churned": 43043,
+        "churn_rate": 0.7673,
+        "median_event_time_weeks": 0.0,
+        "n_covid_q1": 3613,
+        "pct_covid_q1": 0.0644
+      }
+    },
+    "by_location_group": [
+      {
+        "location_group": "Highway",
+        "train_churn_rate": 0.7629,
+        "val_churn_rate": 0.7629,
+        "test_churn_rate": 0.7629,
+        "abs_delta_max": 0.0,
+        "imbalanced": "False"
+      },
+      {
+        "location_group": "Industrial_business",
+        "train_churn_rate": 0.8012,
+        "val_churn_rate": 0.8014,
+        "test_churn_rate": 0.8014,
+        "abs_delta_max": 0.0001,
+        "imbalanced": "False"
+      },
+      {
+        "location_group": "Institutional",
+        "train_churn_rate": 0.7351,
+        "val_churn_rate": 0.7349,
+        "test_churn_rate": 0.7345,
+        "abs_delta_max": 0.0007,
+        "imbalanced": "False"
+      },
+      {
+        "location_group": "Leisure",
+        "train_churn_rate": 0.8176,
+        "val_churn_rate": 0.8183,
+        "test_churn_rate": 0.8176,
+        "abs_delta_max": 0.0007,
+        "imbalanced": "False"
+      },
+      {
+        "location_group": "Transit",
+        "train_churn_rate": 0.7122,
+        "val_churn_rate": 0.7116,
+        "test_churn_rate": 0.7123,
+        "abs_delta_max": 0.0007,
+        "imbalanced": "False"
+      },
+      {
+        "location_group": "Urban_commercial",
+        "train_churn_rate": 0.7402,
+        "val_churn_rate": 0.7403,
+        "test_churn_rate": 0.7402,
+        "abs_delta_max": 0.0002,
+        "imbalanced": "False"
+      }
+    ],
+    "feature_distribution": [
+      {
+        "feature": "kwh_first_4_weeks",
+        "train_mean": 44.7705,
+        "val_mean": 45.7832,
+        "test_mean": 43.8562,
+        "pct_diff_max": 2.26,
+        "flagged": false
+      },
+      {
+        "feature": "sessions_first_4_weeks",
+        "train_mean": 2.9219,
+        "val_mean": 2.96,
+        "test_mean": 2.9023,
+        "pct_diff_max": 1.3,
+        "flagged": false
+      },
+      {
+        "feature": "avg_temp_first_4_weeks",
+        "train_mean": 18.841,
+        "val_mean": 18.6885,
+        "test_mean": 18.9179,
+        "pct_diff_max": 0.81,
+        "flagged": false
+      },
+      {
+        "feature": "fault_rate_first_4_weeks",
+        "train_mean": 0.1683,
+        "val_mean": 0.1755,
+        "test_mean": 0.1672,
+        "pct_diff_max": 4.26,
+        "flagged": false
+      },
+      {
+        "feature": "event_time_weeks",
+        "train_mean": 4.7428,
+        "val_mean": 4.7035,
+        "test_mean": 4.6951,
+        "pct_diff_max": 1.01,
+        "flagged": false
+      }
+    ],
+    "competing_risk": [
+      {
+        "split": "train",
+        "delta_cr": 0,
+        "n": 7181,
+        "pct": 0.2327
+      },
+      {
+        "split": "train",
+        "delta_cr": 1,
+        "n": 19608,
+        "pct": 0.6355
+      },
+      {
+        "split": "train",
+        "delta_cr": 2,
+        "n": 4065,
+        "pct": 0.1317
+      },
+      {
+        "split": "val",
+        "delta_cr": 0,
+        "n": 1958,
+        "pct": 0.2327
+      },
+      {
+        "split": "val",
+        "delta_cr": 1,
+        "n": 5347,
+        "pct": 0.6354
+      },
+      {
+        "split": "val",
+        "delta_cr": 2,
+        "n": 1110,
+        "pct": 0.1319
+      },
+      {
+        "split": "test",
+        "delta_cr": 0,
+        "n": 3917,
+        "pct": 0.2327
+      },
+      {
+        "split": "test",
+        "delta_cr": 1,
+        "n": 10730,
+        "pct": 0.6376
+      },
+      {
+        "split": "test",
+        "delta_cr": 2,
+        "n": 2183,
+        "pct": 0.1297
+      }
+    ],
+    "leakage_check": "pass"
+  },
+  "baseline_by_group": [
+    {
+      "location_group": "Highway",
+      "train_median_T": 0.0,
+      "val_median_T": 0.0,
+      "test_median_T": 0.0,
+      "train_churn_rate": 0.7629,
+      "val_churn_rate": 0.7629,
+      "test_churn_rate": 0.7629
+    },
+    {
+      "location_group": "Industrial_business",
+      "train_median_T": 0.71,
+      "val_median_T": 0.29,
+      "test_median_T": 0.43,
+      "train_churn_rate": 0.8012,
+      "val_churn_rate": 0.8014,
+      "test_churn_rate": 0.8014
+    },
+    {
+      "location_group": "Institutional",
+      "train_median_T": 1.43,
+      "val_median_T": 0.14,
+      "test_median_T": 1.14,
+      "train_churn_rate": 0.7351,
+      "val_churn_rate": 0.7349,
+      "test_churn_rate": 0.7345
+    },
+    {
+      "location_group": "Leisure",
+      "train_median_T": 0.0,
+      "val_median_T": 0.0,
+      "test_median_T": 0.0,
+      "train_churn_rate": 0.8176,
+      "val_churn_rate": 0.8183,
+      "test_churn_rate": 0.8176
+    },
+    {
+      "location_group": "Transit",
+      "train_median_T": 0.79,
+      "val_median_T": 0.71,
+      "test_median_T": 0.57,
+      "train_churn_rate": 0.7122,
+      "val_churn_rate": 0.7116,
+      "test_churn_rate": 0.7123
+    },
+    {
+      "location_group": "Urban_commercial",
+      "train_median_T": 0.14,
+      "val_median_T": 0.29,
+      "test_median_T": 0.29,
+      "train_churn_rate": 0.7402,
+      "val_churn_rate": 0.7403,
+      "test_churn_rate": 0.7402
+    }
+  ]
+}
