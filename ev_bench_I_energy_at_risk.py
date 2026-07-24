@@ -11,7 +11,8 @@ and a simple retention-intervention scenario.
 Outputs
 -------
   outputs_ev/paper_source/tables/table_energy_at_risk.csv
-  paper3/figures/figure_energy_at_risk.{png,pdf,eps}
+  paper3/figure_energy_at_risk.{png,pdf,eps}
+  outputs_ev/paper_source/figures/figure_energy_at_risk.{png,pdf,eps}
   (also prints the headline numbers used in the manuscript)
 """
 from __future__ import annotations
@@ -29,7 +30,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parent
 DUCKDB = ROOT / "outputs_ev" / "ev_benchmark.duckdb"
 TABLES_DIR = ROOT / "outputs_ev" / "paper_source" / "tables"
-FIG_DIRS = [ROOT / "outputs_ev" / "paper_source" / "figures", ROOT / "paper3" / "figures"]
+FIG_DIRS = [ROOT / "outputs_ev" / "paper_source" / "figures", ROOT / "paper3"]
 HORIZON_WEEKS = 52.0
 RETENTION_FRACTION = 0.25  # assumed relative churn reduction from an intervention
 
@@ -128,13 +129,21 @@ def main() -> None:
     ax2.set_ylim(0, 1.05)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, fontsize=8, loc="upper left", framealpha=0.9)
+    # Legend below the axes (outside the plot area) for journal readability.
+    ax.legend(
+        h1 + h2, l1 + l2,
+        fontsize=8, loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncol=2, frameon=False,
+        columnspacing=1.2, handlelength=1.8,
+    )
     ax.set_title("Energy-at-risk vs predicted churn risk by decile", fontsize=10)
-    plt.tight_layout()
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.28)
     for d in FIG_DIRS:
         d.mkdir(parents=True, exist_ok=True)
         for ext in ("png", "pdf", "eps"):
-            plt.savefig(d / f"figure_energy_at_risk.{ext}",
+            fig.savefig(d / f"figure_energy_at_risk.{ext}",
                         dpi=150 if ext == "png" else None, bbox_inches="tight")
     plt.close(fig)
     print(f"\n[WROTE] {TABLES_DIR / 'table_energy_at_risk.csv'}")

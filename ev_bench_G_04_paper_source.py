@@ -544,7 +544,7 @@ def build_figure_1_km() -> None:
     fig_a, ax_a = plt.subplots(1, 1, figsize=(7, 5.8))
     ax_a.imshow(left)
     ax_a.axis("off")
-    ax_a.set_title("Figure 1A — Global Kaplan-Meier / cure-fraction audit", fontsize=12)
+    ax_a.set_title("Global Kaplan–Meier / cure-fraction audit", fontsize=12)
     plt.tight_layout()
     out_path_a = FIGURES_DIR / "figure_1a_km_global.png"
     fig_a.savefig(out_path_a, dpi=300, bbox_inches="tight")
@@ -561,7 +561,7 @@ def build_figure_1_km() -> None:
     fig_b, ax_b = plt.subplots(1, 1, figsize=(7, 5.8))
     ax_b.imshow(right)
     ax_b.axis("off")
-    ax_b.set_title("Figure 1B — Kaplan-Meier by location group", fontsize=12)
+    ax_b.set_title("Kaplan–Meier by location group", fontsize=12)
     plt.tight_layout()
     out_path_b = FIGURES_DIR / "figure_1b_km_location_group.png"
     fig_b.savefig(out_path_b, dpi=300, bbox_inches="tight")
@@ -875,7 +875,11 @@ def build_figure_c2_and_table_c4() -> None:
     ax.set_ylim(-0.05, 0.85)
     ax.set_xlabel("Decision threshold (probability)")
     ax.set_ylabel("Net benefit")
-    ax.set_title(f"Figure C2 — Decision Curve Analysis at W=12 weeks (n = {len(df):,}; prevalence = {100*prevalence:.1f}%)", fontsize=10)
+    ax.set_title(
+        f"Decision curve analysis at W=12 weeks "
+        f"(n = {len(df):,}; prevalence = {100*prevalence:.1f}%)",
+        fontsize=10,
+    )
     ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=5, frameon=True)
     ax.grid(True, alpha=0.3)
     plt.tight_layout()
@@ -942,7 +946,7 @@ def build_figure_c2_and_table_c4() -> None:
              color="#1f77b4", lw=1.8, label=f"E4 (ACE = {ace_ens:.3f})")
     ax2.set_xlabel("Mean predicted churn risk (W=12)")
     ax2.set_ylabel("Observed churn rate")
-    ax2.set_title("Figure C2b — Calibrated Ensemble Reliability (W=12)", fontsize=10)
+    ax2.set_title("Calibrated ensemble reliability (W=12)", fontsize=10)
     ax2.legend(fontsize=9, loc="upper left")
     ax2.grid(True, alpha=0.3)
     plt.tight_layout()
@@ -1372,7 +1376,7 @@ def build_figure_c1_and_table_c3() -> None:
             if col_idx == 0:
                 ax.set_ylabel("Observed\nchurn rate", fontsize=7)
     fig.suptitle(
-        "Figure C1 — Reliability diagrams: predicted churn risk vs observed churn rate\n"
+        "Reliability diagrams: predicted churn risk vs observed churn rate\n"
         "Marker size proportional to bin population. Dashed diagonal = perfect calibration.",
         fontsize=9,
         y=1.01,
